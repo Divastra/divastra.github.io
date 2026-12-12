@@ -6647,8 +6647,8 @@ try {restore(JSON.parse(localStorage.getItem("divastra-desk-preview-v1")));} cat
 
 const entry=new URLSearchParams(location.search).get("screen");
 const linked=["find","counselling"].includes(entry);
+state.view=linked?entry:"home";
 if(linked){
- state.view=entry;
  if(entry==="find"){state.findMode="marks";state.route="josaa";state.cat="OPEN";state.exam="main";state.search="";state.results=false;state.query=null;state.band=""}
 }
 setupDeskSettings();
@@ -6833,7 +6833,7 @@ localStorage.setItem(key,JSON.stringify({view:state.view,guide:state.guide,offse
 function queue(){clearTimeout(timer);timer=setTimeout(save,180);}
 let saved;
 try{saved=JSON.parse(localStorage.getItem(key));}catch{}
-if(!linked&&saved&&screens.has(saved.view)&&saved.view!=="request"&&Number.isFinite(saved.offset)){
+if(!linked&&saved?.view==="home"&&screens.has(saved.view)&&saved.view!=="request"&&Number.isFinite(saved.offset)){
 for(const [name,y] of Object.entries(saved.tabs||{}))if(screens.has(name)&&Number.isFinite(y)&&y>=0)tabOffsets.set(name,y);
 state.view=saved.view;
 if(Object.hasOwn(guides,saved.guide))state.guide=saved.guide;
