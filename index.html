@@ -3,9 +3,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Divastra — College counselling with Prabhat Ranjan</title>
 <meta name="description" content="Explore college options, compare your shortlist and get one-on-one guidance or counselling preference lists from Prabhat Ranjan.">
-<meta name="theme-color" content="#252d52">
+<meta name="theme-color" content="#fcfaf5">
 <link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="manifest" href="./manifest.webmanifest">
-<style>html{background:#f8f7f4}body{margin:0}button,summary,select{cursor:pointer}button:disabled{cursor:default}@media(prefers-color-scheme:dark){html{background:#101426}}</style>
+<style>html{background:#fcfaf5}body{margin:0}button,summary,select{cursor:pointer}button:disabled{cursor:default}</style>
 </head><body><noscript>Please enable JavaScript to use Divastra.</noscript><style>
 [data-seat-panel]{padding:12px 16px;margin:12px 0;border:1px solid #566aa038;background:#93a1c112;border-radius:18px;min-width:0}
 [data-seat-title]{font-size:14px;cursor:pointer;font-weight:700}
@@ -6893,4 +6893,34 @@ check();
 })();
 </script>
 
+<style>
+@media (display-mode:standalone), (display-mode:fullscreen) {
+ body {padding-top:env(safe-area-inset-top)!important;padding-bottom:env(safe-area-inset-bottom)!important}
+ body::before,body::after {content:"";position:fixed;inset-inline:0;pointer-events:none;background:var(--system-paper,#fcfaf5);z-index:2147483647}
+ body::before {top:0;height:env(safe-area-inset-top)}
+ body::after {bottom:0;height:env(safe-area-inset-bottom)}
+
+}
+</style>
+<script>
+(()=>{
+ const app=document.getElementById('divastra-decision-mock'),meta=document.querySelector('meta[name="theme-color"]'),page=document.documentElement;
+ let frame,last;
+ function sync(){
+   frame=0;
+   const color=getComputedStyle(app).backgroundColor;
+   if(last===color||color==='rgba(0, 0, 0, 0)')return;
+   last=color;
+   meta.content=color;
+   page.style.backgroundColor=color;
+   page.style.setProperty('--system-paper',color);
+ }
+ function schedule(){if(!frame)frame=requestAnimationFrame(sync)}
+ new MutationObserver(schedule).observe(app,{attributes:true});
+ app.addEventListener('transitionend',e=>{if(e.target===app&&e.propertyName==='background-color')schedule()});
+ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',schedule);
+ window.addEventListener('pageshow',schedule);
+ sync();
+})();
+</script>
 </body></html>
