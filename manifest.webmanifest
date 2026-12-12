@@ -1,0 +1,17 @@
+{
+  "id":"./",
+  "name":"Divastra — Admissions Notebook",
+  "short_name":"Divastra",
+  "description":"Explore colleges, compare a shortlist and organise application dates.",
+  "start_url":"./",
+  "scope":"./",
+  "lang":"en-IN",
+  "display":"standalone",
+  "background_color":"#f8f7f4",
+  "theme_color":"#252d52",
+  "icons":[
+    {"src":"icon-192.png","type":"image/png","sizes":"192x192","purpose":"any"},
+    {"src":"icon-512.png","type":"image/png","sizes":"512x512","purpose":"any"},
+    {"src":"icon-512.png","type":"image/png","sizes":"512x512","purpose":"maskable"}
+  ]
+}
