@@ -5968,6 +5968,48 @@ try {restore(JSON.parse(localStorage.getItem("divastra-desk-preview-v1")));} cat
 const landing=document.body.dataset;
 const entry=landing.entry||new URLSearchParams(location.search).get("screen");
 if(entry==="guides")state.guide="josaa";
+function collegeLabel(name){
+ return name.replace(/^Indian Institute of Technology /,'IIT ').replace(/^National Institute of Technology,? /,'NIT ')
+ .replace('NIT Tiruchirappalli','NIT Trichy').replace('NIT Karnataka, Surathkal','NIT Surathkal')
+ .replace(/^Motilal Nehru National Institute of Technology Allahabad$/,'MNNIT Allahabad')
+ .replace(/^Visvesvaraya National Institute of Technology, Nagpur$/,'VNIT Nagpur')
+ .replace(/^Malaviya National Institute of Technology Jaipur$/,'MNIT Jaipur')
+ .replace(/^Maulana Azad National Institute of Technology Bhopal$/,'MANIT Bhopal')
+ .replace(/^Delhi Technological University$/,'DTU')
+}
+const featuredQueries=["IIT Bombay vs IIT Delhi","IIT Bombay vs IIT Madras","IIT Delhi vs IIT Kanpur","IIT Delhi vs IIT Madras","IIT Hyderabad vs IIT Guwahati","IIT Kanpur vs IIT Kharagpur","IIT Kharagpur vs IIT Roorkee","IIT Madras vs IIT Hyderabad","IIT Roorkee vs IIT Guwahati","MANIT Bhopal vs VNIT Nagpur","MNIT Jaipur vs NIT Kurukshetra","MNNIT Allahabad vs MNIT Jaipur","MNNIT Allahabad vs NIT Warangal","NIT Calicut vs NIT Rourkela","NIT Durgapur vs NIT Rourkela","NIT Jamshedpur vs MNNIT Allahabad","NIT Jamshedpur vs NIT Durgapur","NIT Jamshedpur vs NIT Kurukshetra","NIT Jamshedpur vs NIT Patna","NIT Kurukshetra vs MNNIT Allahabad","NIT Rourkela vs NIT Jamshedpur","NIT Surathkal vs NIT Calicut","NIT Surathkal vs NIT Warangal","NIT Trichy vs NIT Rourkela","NIT Trichy vs NIT Surathkal","NIT Trichy vs NIT Warangal","NIT Warangal vs NIT Rourkela","VNIT Nagpur vs NIT Rourkela"];
+function discoveryData(names,courses,packed,regional){
+ const labels={advanced:'IITs · JEE Advanced',main:'NITs, IIITs & GFTIs · JEE Main',csab:'CSAB Special',jacdelhi:'JAC Delhi',jacchd:'JAC Chandigarh',cap:'Maharashtra CAP',uptac:'UPTAC',mp:'MP DTE',bihar:'Bihar UGEAC'};
+ const pools=new Map();
+ function add(route,name,branch,quota,round,value){
+  if(!name||!branch||!quota||!Number.isFinite(value)||value<=0||!labels[route])return;
+  const key=[route,quota,round].join('|');
+  if(!pools.has(key))pools.set(key,{route,quota,round,schools:new Map()});
+  const schools=pools.get(key).schools;
+  if(!schools.has(name))schools.set(name,new Map());
+  const map=schools.get(name);
+  const clean=branch.trim().replace(/\s+/g,' ');
+  if(!map.has(clean))map.set(clean,value);
+  else if(map.get(clean)!==value)map.set(clean,null);
+ }
+ for(let k=0;k<packed.length;k+=14){
+  const n=(i,l)=>parseInt(packed.slice(k+i,k+i+l),36);
+  const i=n(0,2),quota=['AI','HS','OS','GO','JK','LA'][n(4,1)],course=courses[n(2,2)];
+  if(n(5,1)!==0||!['AI','OS'].includes(quota)||!course.endsWith('(4 Years, Bachelor of Technology)'))continue;
+  add(i<24?'advanced':'main',names[i],course.split(' (4 Years')[0],quota,5,n(10,4));
+ }
+ for(const [route,name,branch,quota,round,open,close] of regional)add(route,name,branch,quota,round,close);
+ for(const {schools} of pools.values())for(const map of schools.values())for(const [k,v] of map)if(v===null)map.delete(k);
+ function same(pool,a,b){
+  const x=pool.schools.get(a),y=pool.schools.get(b);
+  if(!x||!y)return [];
+  return [...x].filter(([k])=>y.has(k)).map(([k,v])=>[k,v,y.get(k)]);
+ }
+ const unit=r=>r==='cap'?'JEE Main percentile':r==='bihar'?'UGEAC rank':r==='advanced'?'JEE Advanced rank':'JEE Main rank';
+ const format=(r,n)=>n.toLocaleString('en-IN',{maximumFractionDigits:r==='cap'?4:0});
+ const context=p=> (['main','advanced'].includes(p.route)?'JoSAA · OPEN · Gender-neutral':labels[p.route])+' · Round '+p.round+' · '+p.quota+' · '+unit(p.route);
+ return {labels,pools,same,unit,format,context};
+}
 const canonical=document.querySelector('link[rel="canonical"]')||document.createElement('link');
 if(!canonical.isConnected){
  canonical.rel='canonical';
@@ -5977,18 +6019,50 @@ if(!canonical.isConnected){
 function comparisonInfo(sides,ids){
  const [a,b]=sides;
  const url=new URL('compare-colleges.html',location.href);
- url.searchParams.set('q',landing.title);
+ const sorted=sides.map(item=>collegeLabel(item.name)).sort().join(' vs ');
+ const query=sides.some(item=>item.branch)?landing.title:featuredQueries.find(q=>q.split(' vs ').sort().join(' vs ')===sorted)||sorted;
+ url.searchParams.set('q',query);
  canonical.href=url.href;
  const programs=item=>new Set(catalogue.filter(r=>r.name===item.name&&r.branch.includes('(4 Years, Bachelor of Technology)')).map(r=>r.branch.split(' (4 Years')[0]));
  const x=programs(a),y=programs(b);
  const shared=[...x].filter(n=>y.has(n)).sort();
- const desc='Compare '+landing.title+' by branch, four-year cost and your own priorities.'+(shared.length?' Explore '+shared.length+' shared B.Tech listings in the JoSAA catalogue.':'');
+ const desc='Compare '+landing.title+' by branch, estimated cost and your own priorities.'+(shared.length?' Explore '+shared.length+' shared B.Tech listings in the JoSAA catalogue.':'');
  document.querySelector('meta[name=description]').content=desc;
  for(const [field,value] of Object.entries({title:landing.title,description:desc,url:url.href}))document.querySelector('meta[property="og:'+field+'"]').content=value;
  const schema=document.querySelector('script[type="application/ld+json"]');
  const json=JSON.parse(schema.textContent);
  Object.assign(json['@graph'].find(o=>o['@type']==='WebPage'),{url:url.href,name:landing.title,description:desc});
  schema.textContent=JSON.stringify(json);
+  const data=discoveryData(namesDB,coursesDB,packed,regional);
+ const sections=[];
+ for(const pool of data.pools.values()){
+  const rows=data.same(pool,a.name,b.name);
+  if(!rows.length)continue;
+  const detail=node('details','');detail.className='dv-pop';detail.dataset.programmes='';
+  detail.append(node('summary',data.context(pool)+' · '+rows.length+' shared'));
+  const table=node('table','');table.style.cssText='width:100%;table-layout:fixed;overflow-wrap:anywhere;font-size:14px;text-align:left;font-variant-numeric:tabular-nums';
+  const head=table.createTHead().insertRow();
+  for(const label of ['Branch',...sides.map(s=>compactInstitute(s.name))])head.append(node('th',label));
+  const body=table.createTBody();
+  for(const [branch,v,w] of rows){
+   const row=body.insertRow();
+   for(const val of [branch,data.format(pool.route,v),data.format(pool.route,w)])row.insertCell().textContent=val;
+  }
+  detail.append(table,node('p','Closing values from Divastra’s 2026 catalogue. Lower ranks or higher percentiles are more competitive. Check current eligibility and seat availability with the counselling authority.'));
+  sections.push(detail);
+ }
+ if(sections.length){
+  const summary=sections[0].querySelector('summary').textContent;
+  const description=landing.title+' — compare historical closing values by branch. '+summary+' listings. Weigh costs and your priorities.';
+  document.querySelector('meta[name=description]').content=description;
+  document.querySelector('meta[property="og:description"]').content=description;
+  json['@graph'].find(o=>o['@type']==='WebPage').description=description;
+  schema.textContent=JSON.stringify(json);
+  const panel=node('div','');panel.dataset.programmes='';
+  panel.append(node('strong','Historical cutoffs by branch'),...sections);
+  feedback.after(panel);
+ }
+
  if(!x.size||!y.size)return;
  const details=node('details','');details.className='dv-pop';
  details.append(node('summary','Compare programmes · '+shared.length+' shared B.Tech listings'));
