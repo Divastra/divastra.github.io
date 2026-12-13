@@ -4021,7 +4021,7 @@ window.addEventListener("resize",()=>reset());
 return ()=>reset();
 })();
 function go(view,tab=null,swiped=false,returning=null) {
- const from=state.view;if(view!==from&&document.body.dataset.entry){preview=null;share.hidden=true;feedback.replaceChildren();queryBox.value="";document.querySelectorAll(".entry-only").forEach(el=>el.remove());delete document.body.dataset.entry;history.replaceState(null,"","./");document.title="Divastra | College counselling with Prabhat Ranjan";document.querySelector("link[rel=canonical]").href=location.href}if(view!==from){atmosphere.route(swiped);advanced?.turn()}
+ const from=state.view;if(view!==from&&document.body.dataset.entry){preview=null;comparisonForm.querySelectorAll("[data-programmes],.pair-rule").forEach(el=>el.remove());share.hidden=true;feedback.replaceChildren();queryBox.value="";document.querySelectorAll(".entry-only").forEach(el=>el.remove());delete document.body.dataset.entry;history.replaceState(null,"","./");document.title="Divastra | College counselling with Prabhat Ranjan";document.querySelector("link[rel=canonical]").href=location.href}if(view!==from){atmosphere.route(swiped);advanced?.turn()}
  if(!returning&&view!==from){
  if(tab||swiped||!backControl(view))visits.length=0;
  else if(pageLabels[from]){
@@ -5968,6 +5968,44 @@ try {restore(JSON.parse(localStorage.getItem("divastra-desk-preview-v1")));} cat
 const landing=document.body.dataset;
 const entry=landing.entry||new URLSearchParams(location.search).get("screen");
 if(entry==="guides")state.guide="josaa";
+const canonical=document.querySelector('link[rel="canonical"]')||document.createElement('link');
+if(!canonical.isConnected){
+ canonical.rel='canonical';
+ canonical.href=new URL('compare-colleges.html',location.href);
+ document.head.append(canonical);
+}
+function comparisonInfo(sides,ids){
+ const [a,b]=sides;
+ const url=new URL('compare-colleges.html',location.href);
+ url.searchParams.set('q',landing.title);
+ canonical.href=url.href;
+ const programs=item=>new Set(catalogue.filter(r=>r.name===item.name&&r.branch.includes('(4 Years, Bachelor of Technology)')).map(r=>r.branch.split(' (4 Years')[0]));
+ const x=programs(a),y=programs(b);
+ const shared=[...x].filter(n=>y.has(n)).sort();
+ const desc='Compare '+landing.title+' by branch, four-year cost and your own priorities.'+(shared.length?' Explore '+shared.length+' shared B.Tech listings in the JoSAA catalogue.':'');
+ document.querySelector('meta[name=description]').content=desc;
+ for(const [field,value] of Object.entries({title:landing.title,description:desc,url:url.href}))document.querySelector('meta[property="og:'+field+'"]').content=value;
+ const schema=document.querySelector('script[type="application/ld+json"]');
+ const json=JSON.parse(schema.textContent);
+ Object.assign(json['@graph'].find(o=>o['@type']==='WebPage'),{url:url.href,name:landing.title,description:desc});
+ schema.textContent=JSON.stringify(json);
+ if(!x.size||!y.size)return;
+ const details=node('details','');details.className='dv-pop';
+ details.append(node('summary','Compare programmes · '+shared.length+' shared B.Tech listings'));
+ for(const [list,other,item] of [[x,y,a],[y,x,b]]){
+  const diff=[...list].filter(n=>!other.has(n)).sort();
+  details.append(node('strong',item.name+' · '+list.size+' programmes'));
+  if(diff.length)details.append(node('p','Listed here under a different or unique title: '+diff.join(', ')+'.'));
+ }
+ if(shared.length)details.append(node('p','Same programme title at both colleges: '+shared.join(', ')+'.'));
+ details.append(node('p','Based on exact four-year B.Tech titles in Divastra’s 2026 JoSAA catalogue. Similar courses may use different names. Check the current seat matrix before choice filling.'));
+ const official=node('a','Check JoSAA seat information ↗');official.href='https://josaa.nic.in/';details.append(official);
+ const exams=sides.map(item=>catalogue.find(r=>r.name===item.name)?.exam==='advanced'?'JEE Advanced':'JEE Main');
+ const rule=exams[0]===exams[1]?'Both use '+exams[0]+' ranks for JoSAA. Compare the same category, round and seat pool.':'These colleges use different rank lists. Compare each closing rank with the corresponding exam rank.';
+ feedback.after(details);details.dataset.programmes='';
+ feedback.after(Object.assign(node('p',rule),{className:'pair-rule'}));
+}
+
 const comparisonForm=find('[data-vs]');
 const queryBox=comparisonForm.querySelector('input'),feedback=comparisonForm.querySelector('output'),share=comparisonForm.querySelector('[data-copy-vs]');
 let initialPair=[],indexByName;
@@ -6018,7 +6056,7 @@ function resolveSide(raw){
 }
 function loadComparison(query){
  queryBox.value=query;
- feedback.replaceChildren();share.hidden=true;
+ comparisonForm.querySelectorAll('[data-programmes],.pair-rule').forEach(el=>el.remove());feedback.replaceChildren();share.hidden=true;
  const delimiter=/\s+(?:vs\.?|versus|v\.?)\s+/i;
  const parts=query.split(delimiter.test(query)?delimiter:/\s+and\s+/i).map(x=>x.trim());
  if(parts.length!==2||parts.some(x=>!x)||query.length>500){feedback.textContent='Enter two names separated by “vs”.';return}
@@ -6038,7 +6076,7 @@ function loadComparison(query){
  initialPair=ids;preview=[...ids];
  landing.title=parts.join(' vs ');
  feedback.textContent=ids.map(id=>course(id)).join('  •  ');
- share.hidden=false;
+ comparisonInfo(sides,ids);share.hidden=false;
  if(state.view==='compare')render();
 }
 queryBox.oninput=()=>{share.hidden=true};
