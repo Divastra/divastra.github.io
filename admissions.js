@@ -4378,7 +4378,7 @@ link.href=url;link.target="_blank";link.rel="noopener noreferrer";
 link.setAttribute("aria-label",text+" · "+name);
 actions.append(link);
 };
-addLink("Register",find("[data-guide-form]").href);
+addLink("Register ₹501",find("[data-guide-form]").href);
 addLink("View PDF",fullLink(id));actions.lastElementChild.setAttribute("data-view-list","");
 const learn=node("button","Learn more →");learn.className="dv-more";learn.dataset.route=id;
 learn.setAttribute("aria-label","Learn more about "+name);actions.after(learn);
