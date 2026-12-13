@@ -2630,7 +2630,7 @@ function profileRoutes(p){
   b.onclick=()=>{
    clearExtra();unrestricted=false;
    Object.assign(state,{route:x.route,exam:x.exam,cat:x.cat,quota:"",findMode:"rank",results:true,query:x.score,search:""});
-   find("[name=score]").value=x.score;panel.open=false;render();persist();find("[data-route-pick]").focus({preventScroll:true});find("[data-route-pick]").scrollIntoView({block:"center"});
+   find("[name=score]").value=x.score;panel.open=false;render();persist();filterBox.open=true;find("[data-route-pick]").focus({preventScroll:true});find("[data-route-pick]").scrollIntoView({block:"center"});
   };
   box.append(b);
  }
@@ -2660,7 +2660,7 @@ routeInput.onchange=()=>{
 };
 find("[data-apply-filters]").onclick=()=>{
  for(const el of all("[data-fx]")){if(!el.reportValidity())return;state[el.dataset.fx]=el.value.trim();}
- if(!state.results)state.findMode="browse";
+ filterBox.open=false;const input=find("[name=score]");if(state.findMode!=="browse"&&input.value!==""){find("[data-find-form]").requestSubmit();return;}if(!state.results)state.findMode="browse";
  state.limit=8;render();persist();
 };
 find("[data-clear-filters]").onclick=()=>{clearExtra();render();persist();};
@@ -2903,7 +2903,7 @@ find(".ws-seat").hidden=!regular&&pool.parentElement.hidden;
 find("[data-seat-caption]").textContent=[regular?state.cat:"",pool.parentElement.hidden?"":pool.selectedOptions[0]?.textContent].filter(Boolean).join(" · ");
 find("[data-find-mode=marks]").hidden=regionalRank||percent;
 for(const f of all("[data-fx]"))f.value=state[f.dataset.fx];
-find("[data-filter-count]").textContent=all("[data-fx]").filter(x=>x.value).length||"";
+refreshFilters();
 
 find("[data-find-label]").textContent=marks?"JEE Main marks":label;
 find("[data-help]").textContent=marks?"Marks estimate a JEE Main common rank only. Use rank mode for reserved seats.":browse?"Browse both exams by name. Select a rank to check your options.":state.cat==="OPEN"?"Use your common rank for OPEN seats.":"Enter your "+exam+" "+state.cat+" rank, not your CRL.";
@@ -2930,16 +2930,14 @@ if(enabled&&!percent){
    const b=node("button",(k||"All")+" · "+(k?hits.filter(r=>classify(r)===k).length:hits.length));b.className="dv-chip";b.setAttribute("aria-pressed",String(state.band===k));
    b.onclick=()=>{state.band=k;state.limit=8;render();persist();};bands.append(b);
  }
- bands.append(node("small","Planning labels only. Dream is up to 15% beyond the closing rank, Target is within it by less than 15%, Safer is at least 15% ahead."+(lo<hi?" Overlap means the closing rank falls inside your estimate. Other labels use the less favourable estimate.":"")));
+ const keyHelp=node("details","");keyHelp.className="band-help";bands.append(keyHelp);keyHelp.append(node("summary","How these groups work"),node("small","Planning labels only. Dream is up to 15% beyond the closing rank, Target is within it by less than 15%, Safer is at least 15% ahead."+(lo<hi?" Overlap means the closing rank falls inside your estimate. Other labels use the less favourable estimate.":"")));
  if(state.band)hits=hits.filter(r=>classify(r)===state.band);
 }
 
 const person=student.value;
 const prefBox=find("[data-prefs]");
 prefBox.replaceChildren();
-if(!person){
- const start=node("button","Set preferences for personalised matches →");start.className="dv-button dv-quiet";start.onclick=()=>find("[data-st-open]").click();prefBox.append(start);
-}else{
+if(person){
  const filter=node("button",unrestricted?"All seat pools":"Profile filter on");filter.className="dv-chip";filter.setAttribute("aria-pressed",String(!unrestricted));filter.onclick=()=>{unrestricted=!unrestricted;state.limit=8;render();};prefBox.append(filter);
  const toggle=node("button","Best fit first");toggle.className="dv-chip";toggle.setAttribute("aria-pressed",String(byFit));
  toggle.onclick=()=>{byFit=!byFit;state.limit=8;render();find("[data-prefs] button").focus({preventScroll:true});};
@@ -4021,7 +4019,7 @@ window.addEventListener("resize",()=>reset());
 return ()=>reset();
 })();
 function go(view,tab=null,swiped=false,returning=null) {
- const from=state.view;if(view!==from&&document.body.dataset.entry){preview=null;comparisonForm.querySelectorAll("[data-programmes],.pair-rule").forEach(el=>el.remove());share.hidden=true;feedback.replaceChildren();queryBox.value="";document.querySelectorAll(".entry-only").forEach(el=>el.remove());delete document.body.dataset.entry;history.replaceState(null,"","./");document.title="Divastra | College counselling with Prabhat Ranjan";document.querySelector("link[rel=canonical]").href=location.href}if(view!==from){atmosphere.route(swiped);advanced?.turn()}
+ const from=state.view;if(view!==from&&document.body.dataset.entry){preview=null;notes.querySelectorAll("[data-programmes],.pair-rule").forEach(el=>el.remove());share.hidden=true;feedback.replaceChildren();queryBox.value="";document.querySelectorAll(".entry-only").forEach(el=>el.remove());delete document.body.dataset.entry;history.replaceState(null,"","./");document.title="Divastra | College counselling with Prabhat Ranjan";document.querySelector("link[rel=canonical]").href=location.href}if(view!==from){atmosphere.route(swiped);advanced?.turn()}
  if(!returning&&view!==from){
  if(tab||swiped||!backControl(view))visits.length=0;
  else if(pageLabels[from]){
@@ -5817,7 +5815,7 @@ scenario.append(node("p","Set "+change.factor.name+" importance from "+change.fa
 function buildFit(){
 if(state.view!=="compare")return;
 const options=preview?[...new Set([...initialPair,...state.saved])]:state.saved;const ready=selectedIds().length>=2;
-find("[data-pick-count]").textContent="· "+selectedIds().length+" selected";find("[data-pick-count]").closest("details").hidden=!options.length;find("[data-screen=compare] .dv-actions [data-view=find]").textContent=options.length?"Find another college":"Find colleges";
+find("[data-pick-count]").textContent="("+selectedIds().length+")";find("[data-pick-count]").closest("details").hidden=!options.length;find("[data-screen=compare] .dv-actions [data-view=find]").textContent=options.length?"Find another college":"Find colleges";
 const list=find("[data-pick-list]");list.replaceChildren();
 for(const id of options){
 const label=node("label",""),cb=node("input","");cb.type="checkbox";cb.checked=selectedIds().includes(id);
@@ -5826,8 +5824,8 @@ label.append(cb,node("span",cutoffOptions[id][0]+" · "+cutoffOptions[id][1]));l
 }
 if(!ready&&options.length)list.parentElement.open=true;
 find("[data-save-set]").hidden=!ready;
-find("[data-fit-work]").hidden=!ready;
-find("[data-fit-empty]").textContent=ready?"":options.length>=2?"Select at least two options above.":options.length?"Choose + Compare on a second college in Find colleges.":"Choose + Compare on two results in Find colleges. Both will be saved to Profile.";
+find("[data-fit-work]").hidden=!ready;refreshWorkspace(ready);
+find("[data-fit-empty]").textContent=ready?"":options.length>=2?"Select at least two options above.":options.length?"Choose + Compare on a second college in Find colleges.":"";
 if(!ready){
  if(options.length>=2)find("[data-pick-list]").closest("details").open=true;
  return;
@@ -5965,6 +5963,93 @@ return {paint,use,rank,get value(){return profile;},replace(value){profile=value
 })();
 try {restore(JSON.parse(localStorage.getItem("divastra-desk-preview-v1")));} catch {}
 
+const finder=find('[data-screen=find]'),comparePage=find('[data-screen=compare]');
+const filterBox=find('[data-apply-filters]').closest('details');
+const filterSummary=filterBox.querySelector('summary');
+const filterCount=find('[data-filter-count]');
+filterBox.classList.add('work-filters');
+filterSummary.replaceChildren(node('span','Filters'),filterCount);
+const hint=node('span','');hint.className='filter-hint';filterSummary.append(hint);
+const icon=node('span','');icon.className='filter-icon';icon.setAttribute('aria-hidden','true');
+icon.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2.2"/><circle cx="15" cy="17" r="2.2"/></svg>';
+filterSummary.prepend(icon);
+const seat=find('.ws-seat');
+seat.open=false;
+filterSummary.after(find('.fx-route'),seat,find('[data-seat-panel]'),find('[data-st-links]'));
+find('.fc-top').after(filterBox);
+const filtersButton=node('button','Filters');filtersButton.type='button';filtersButton.className='dv-button dv-secondary';
+filtersButton.onclick=()=>{filterBox.open=true;filterSummary.scrollIntoView({block:'center'});filterSummary.focus({preventScroll:true})};
+find('.rs-actions').prepend(filtersButton);
+function refreshFilters(){
+ const n=all('[data-fx]').filter(x=>x.value).length;
+ filterCount.textContent=n||'';
+ filtersButton.textContent=n?'Filters · '+n:'Filters';
+ hint.textContent=[find('[data-route-pick]').selectedOptions[0]?.textContent.replace(' · Gender-neutral',''),seat.hidden?'':find('[data-seat-caption]').textContent].filter(Boolean).join(' · ');
+}
+finder.querySelector('[data-find-form]').addEventListener('submit',()=>{filterBox.open=false});
+finder.querySelector('[data-results]').append(finder.querySelector('.advice'));
+const pairForm=find('[data-vs]'),fitWork=find('[data-fit-work]'),fitTable=find('.dv-fit-scroll');
+const editPair=node('details','');editPair.className='pair-edit';editPair.open=true;
+const editSummary=node('summary','Compare by name');
+pairForm.before(editPair);
+const editor=node('div','');editor.className='pair-editor';
+editor.append(pairForm.querySelector('label'),pairForm.querySelector('div'),pairForm.querySelector('output'));
+pairForm.prepend(editor);editPair.append(editSummary,pairForm);
+const copyPair=find('[data-copy-vs]');
+find('#vs-query').setAttribute('aria-label','Two colleges or branches separated by vs');
+const lead=comparePage.querySelector('.dv-lead');
+lead.textContent='Set your priorities on the left. Rate each college out of 10.';
+const fitCaption=node('div','');fitCaption.className='fit-caption';
+fitCaption.append(node('strong','Side-by-side comparison'));
+const params=find('[data-fit-choices]').closest('details');
+const editWeights=node('button','Edit priorities');editWeights.type='button';editWeights.className='dv-button dv-secondary';
+editWeights.onclick=()=>{params.open=!params.open;editWeights.setAttribute('aria-expanded',String(params.open))};
+params.classList.add('work-params');params.id='work-params';editWeights.setAttribute('aria-controls',params.id);editWeights.setAttribute('aria-expanded','false');params.addEventListener('toggle',()=>{editWeights.setAttribute('aria-expanded',String(params.open));editWeights.textContent=params.open?'Done':'Edit priorities'});
+fitCaption.append(editWeights);
+const surface=node('div','');surface.className='fit-surface';
+surface.append(fitCaption,lead,params,fitTable);
+fitWork.prepend(surface);
+const choose=find('[data-pick-list]').closest('details');
+choose.querySelector('summary').firstChild.textContent='Choices ';
+const editRow=node('div','');editRow.className='pair-controls';
+editPair.before(editRow);
+editRow.append(editPair,choose);
+const shareLine=node('div','');shareLine.className='work-heading';
+comparePage.querySelector('h1').before(shareLine);shareLine.append(comparePage.querySelector('h1'),copyPair);
+const info=node('section','');info.className='work-context';
+const notes=node('div','');notes.className='work-evidence';
+info.append(notes,...comparePage.querySelectorAll(':scope > .entry-only'));
+fitWork.after(info);
+const saveForm=find('[data-save-set]');
+fitWork.querySelector('.dv-fit-summary').after(saveForm);
+comparePage.append(comparePage.querySelector('[data-advice]'));
+const fitEmpty=find('[data-fit-empty]');
+fitEmpty.after(comparePage.querySelector('.dv-actions'));
+const actionBar=comparePage.querySelector('.dv-actions');
+const leadScore=fitWork.querySelector('.dv-fit-summary');
+const scoreBlock=node('section','');scoreBlock.className='fit-outcome';
+leadScore.before(scoreBlock);scoreBlock.append(leadScore,saveForm);
+function refreshWorkspace(ready){
+ editPair.classList.toggle('has-pair',ready);
+ editSummary.textContent=ready?'Change colleges':'Compare by name';
+ if(!ready&&!state.saved.length&&!initialPair.length)fitEmpty.textContent='';
+ if(editPair.dataset.ready!==String(ready)){editPair.open=!ready;editPair.dataset.ready=String(ready)}
+ if(ready)info.after(actionBar);else fitEmpty.after(actionBar);
+ const help=comparePage.querySelector('[data-st-compare]');
+ if(help)surface.after(help);
+}
+const profile=find('[data-screen=desk]');
+const board=profile.querySelector('.dv-desk-board');
+const sectionTitle=node('h2','My activity');sectionTitle.className='work-label';
+board.before(sectionTitle);
+const workReference=profile.querySelector('.nb-board');
+const toolbox=node('details','');toolbox.className='work-more';
+const extraSummary=node('summary','More in Profile');
+toolbox.append(extraSummary);workReference.after(toolbox);
+for(const el of profile.querySelectorAll('.daily-matches,.daily-progress,.brief-entry,[data-advice=desk],[data-start-again]'))toolbox.append(el);
+const small=node('small','Recommendations, applications & counselling notes');extraSummary.append(small);
+toolbox.addEventListener('beforematch',()=>toolbox.open=true);
+
 const landing=document.body.dataset;
 const entry=landing.entry||new URLSearchParams(location.search).get("screen");
 if(entry==="guides")state.guide="josaa";
@@ -6060,7 +6145,7 @@ function comparisonInfo(sides,ids){
   schema.textContent=JSON.stringify(json);
   const panel=node('div','');panel.dataset.programmes='';
   panel.append(node('strong','Historical cutoffs by branch'),...sections);
-  feedback.after(panel);
+  notes.prepend(panel);
  }
 
  if(!x.size||!y.size)return;
@@ -6076,12 +6161,12 @@ function comparisonInfo(sides,ids){
  const official=node('a','Check JoSAA seat information ↗');official.href='https://josaa.nic.in/';details.append(official);
  const exams=sides.map(item=>catalogue.find(r=>r.name===item.name)?.exam==='advanced'?'JEE Advanced':'JEE Main');
  const rule=exams[0]===exams[1]?'Both use '+exams[0]+' ranks for JoSAA. Compare the same category, round and seat pool.':'These colleges use different rank lists. Compare each closing rank with the corresponding exam rank.';
- feedback.after(details);details.dataset.programmes='';
- feedback.after(Object.assign(node('p',rule),{className:'pair-rule'}));
+ notes.prepend(details);details.dataset.programmes='';
+ notes.prepend(Object.assign(node('p',rule),{className:'pair-rule'}));
 }
 
 const comparisonForm=find('[data-vs]');
-const queryBox=comparisonForm.querySelector('input'),feedback=comparisonForm.querySelector('output'),share=comparisonForm.querySelector('[data-copy-vs]');
+const queryBox=comparisonForm.querySelector('input'),feedback=comparisonForm.querySelector('output'),share=copyPair;
 let initialPair=[],indexByName;
 function normal(text){
  return text.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/\btrichy\b/g,'tiruchirappalli').replace(/\b(iiit|iit|nit)(?=[a-z]{3})/g,'$1 ');
@@ -6130,7 +6215,7 @@ function resolveSide(raw){
 }
 function loadComparison(query){
  queryBox.value=query;
- comparisonForm.querySelectorAll('[data-programmes],.pair-rule').forEach(el=>el.remove());feedback.replaceChildren();share.hidden=true;
+ notes.querySelectorAll('[data-programmes],.pair-rule').forEach(el=>el.remove());feedback.replaceChildren();share.hidden=true;editPair.open=true;
  const delimiter=/\s+(?:vs\.?|versus|v\.?)\s+/i;
  const parts=query.split(delimiter.test(query)?delimiter:/\s+and\s+/i).map(x=>x.trim());
  if(parts.length!==2||parts.some(x=>!x)||query.length>500){feedback.textContent='Enter two names separated by “vs”.';return}
@@ -6150,7 +6235,7 @@ function loadComparison(query){
  initialPair=ids;preview=[...ids];
  landing.title=parts.join(' vs ');
  feedback.textContent=ids.map(id=>course(id)).join('  •  ');
- comparisonInfo(sides,ids);share.hidden=false;
+ comparisonInfo(sides,ids);share.hidden=false;editPair.open=false;
  if(state.view==='compare')render();
 }
 queryBox.oninput=()=>{share.hidden=true};
