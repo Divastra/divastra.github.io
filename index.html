@@ -839,6 +839,141 @@
  & p{background:none!important;border:0!important;padding:0!important}
  & summary:before{display:none!important}
 }
+</style><style>#divastra-decision-mock#divastra-decision-mock#divastra-decision-mock#divastra-decision-mock#divastra-decision-mock [data-screen=find] {
+ --finder-edge:color-mix(in srgb,var(--dv-ink) 17%,var(--dv-paper));
+ --finder-ink:var(--dv-ink);
+ --finder-fill:color-mix(in srgb,var(--dv-accent) 7%,var(--dv-paper));
+ --finder-lift:0 4px 8px -6px #1a325322,0 14px 28px -18px #1b386731;
+ & :is(.finder-head,.finder-panel,.finder-filters,.finder-result-settings,.research-shelf,.finder-row){border:1px solid var(--finder-edge)!important;border-radius:18px!important;box-shadow:var(--finder-lift)!important;background:var(--dv-paper)!important;min-width:0;box-sizing:border-box}
+ & .finder-head{background:none!important;border:none!important;box-shadow:none!important}
+ & .finder-title,& .finder-bar,& .finder-search,& .finder-meta,& .finder-result-title{display:flex;align-items:center;gap:12px}
+ & .finder-title{justify-content:space-between;margin:0 0 16px}
+ & .finder-title h1{font-size:clamp(28px,3.6vw,40px)!important;letter-spacing:-.04em!important;margin:0!important}
+ & .finder-i{width:42px!important;height:42px!important;padding:0!important;border:1px solid var(--finder-edge)!important;background:var(--dv-paper)!important;color:var(--dv-accent)!important;border-radius:50%!important;font:italic 600 20px Georgia,serif!important}
+ & .finder-bar{padding:7px 8px 7px 17px;background:var(--dv-paper);border:1px solid color-mix(in srgb,var(--dv-accent) 40%,var(--dv-paper));border-radius:19px;box-shadow:0 6px 20px -8px #34497840;transition:box-shadow .2s}
+ & .finder-bar:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--dv-accent) 25%,transparent)}
+ & .finder-search{flex:1;min-width:0;margin:0!important;gap:9px}
+ & .finder-search .fc-search{position:static!important;display:flex;flex:none;color:var(--dv-accent);transform:none!important}
+ & .finder-search input{min-width:0!important;width:100%!important;padding:0!important;margin:0!important;outline:none!important;border:none!important;background:none!important;box-shadow:none!important;font-size:16px!important;height:44px!important;color:var(--dv-ink)!important;font-weight:500!important}
+ & .finder-submit{flex:none;min-width:44px!important;width:44px!important;height:44px!important;display:grid;place-items:center;padding:0!important;border:none;border-radius:13px!important;background:var(--dv-action)!important;color:var(--dv-on-action)!important;font-size:23px!important}
+ & .finder-panel{padding:clamp(16px,2.2vw,26px)!important;margin:20px 0 14px!important;background:linear-gradient(115deg,color-mix(in srgb,#5689db 14%,var(--dv-paper)),color-mix(in srgb,#667ed0 6%,var(--dv-paper)))!important}
+ & .finder-switch{display:flex;align-items:center;gap:4px;padding:4px;background:color-mix(in srgb,var(--dv-paper) 78%,transparent);border-radius:14px;width:100%;max-width:400px;box-sizing:border-box}
+ & .finder-switch button{min-width:0!important;min-height:42px!important;padding:8px 5px!important;flex:1;border:0!important;font-size:14px!important;border-radius:11px!important;background:none!important;color:var(--dv-copy)!important}
+ & .finder-switch button[aria-pressed=true]{background:var(--dv-action)!important;color:var(--dv-on-action)!important;box-shadow:0 3px 8px -4px #1c365b77!important}
+ & .finder-fields{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:end;margin-top:17px}
+ & .finder-fields label:not([hidden]),& .finder-filters label:not([hidden]){display:grid!important;gap:6px;color:var(--dv-ink)!important;font-size:14px!important;font-weight:600;min-width:0;margin:0!important}
+ & :is(.finder-fields,.finder-filters) :is(input,select){min-height:48px!important;font-size:16px!important;padding:10px!important;border-radius:12px!important;background-color:var(--dv-paper)!important;border:1px solid var(--finder-edge)!important;width:100%;min-width:0;max-width:100%;margin:0!important;box-sizing:border-box}
+ & .finder-fields button{grid-column:1/-1;width:100%!important;min-height:48px!important}
+ & .finder-panel[data-mode=browse] .finder-fields{display:none!important}
+ & .finder-panel[data-mode=marks] label:has([data-exam]){display:none!important}
+ & .finder-panel[data-mode=marks] .ws-score,& .finder-fields:has([hidden] [data-exam]) .ws-score{grid-column:1/-1}
+ & :is(.finder-filters,.finder-result-settings,.research-shelf){margin:12px 0!important;padding:0 16px!important;border-radius:15px!important}
+ & :is(.finder-filters,.finder-result-settings,.research-shelf details)>summary{min-height:50px!important;display:flex!important;align-items:center!important;gap:9px!important;padding:10px 0!important;font-size:14px!important;font-weight:600!important;box-sizing:border-box;cursor:pointer;list-style:none}
+ & :is(.finder-filters,.finder-result-settings)>summary:after{content:''!important;display:block!important;width:7px;height:7px;flex:none;transform:rotate(45deg);border:solid currentColor;border-width:0 1.5px 1.5px 0;margin:0 3px 4px auto;transition:transform .22s}
+ & :is(.finder-filters,.finder-result-settings)[open]>summary:after{transform:rotate(225deg)}
+ & :is(.finder-filters,.finder-result-settings)[open]{padding-bottom:16px!important}
+ & .filter-hint,& .finder-result-settings summary small{font-size:12px;color:var(--dv-copy);font-weight:450;text-align:right}
+ & .filter-hint{margin-left:auto}
+ & .filter-icon{display:flex;color:var(--dv-accent)}
+ & .finder-filters .ds-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important;margin:12px 0}
+ & .finder-filters .ds-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+ & .finder-filters .ds-buttons button{flex:1}
+ & .finder-filters [data-apply-filters]{background:var(--dv-action)!important;color:var(--dv-on-action)!important}
+ & .research-shelf [data-research]{margin:0!important;border:none!important;padding:0!important}
+ & .research-shelf [data-r-msg]:empty,& .finder-filters [data-filter-count]:empty{display:none}
+ & .finder-guide{position:fixed;inset:0;margin:auto;border:1px solid var(--finder-edge);border-radius:22px;padding:24px;box-sizing:border-box;width:min(430px,92vw);max-height:80dvh;overflow:auto;box-shadow:0 24px 70px #08163645;background:var(--dv-paper);color:var(--dv-ink);font-size:15px;line-height:1.6}
+ & .finder-guide::backdrop{background:#111d3966;backdrop-filter:blur(5px)}
+ & .finder-guide h2{margin:0 0 14px!important;font-size:22px!important}
+ & .finder-guide h3{margin:14px 0 5px!important}
+ & .finder-guide p{margin:10px 0!important}
+ & .finder-guide button{display:block!important;margin-top:16px!important;width:100%}
+ & [data-results]{margin-top:24px!important;scroll-margin-top:90px}
+ & .finder-result-title{flex-wrap:wrap;justify-content:space-between}
+ & .finder-tally{display:none}
+ & [data-result-caption]{font-size:16px!important;font-weight:600!important;line-height:1.5!important;color:var(--dv-ink)!important;margin:0!important}
+ & .finder-result-settings summary h2{font-size:14px!important;font-weight:600!important;letter-spacing:0!important;margin:0!important;padding:0!important}
+ & .finder-result-settings summary h2:before{display:none!important}
+ & .finder-result-settings [data-prefs]:empty,& .finder-result-settings [data-bands]:empty{display:none!important}
+ & .finder-result-settings .rs-actions{flex-wrap:wrap}
+ & [data-options]{display:grid!important;grid-template-columns:minmax(0,1fr);gap:14px!important;align-items:start;margin-top:18px!important}
+ & [data-options] .ds-result{background:none!important;border:0!important;margin:0!important;padding:0!important;box-shadow:none!important;display:block!important;min-width:0!important;width:100%!important;grid-column:auto!important}
+ & .finder-row{--tone:#5076bb;background:linear-gradient(112deg,color-mix(in srgb,var(--tone) 12%,var(--dv-paper)),color-mix(in srgb,var(--tone) 4%,var(--dv-paper)))!important;border-color:color-mix(in srgb,var(--tone) 31%,var(--dv-paper))!important;overflow:hidden}
+ & .finder-row[data-match=dream]{--tone:#9660c1}
+ & .finder-row[data-match=safer]{--tone:#1b9277}
+ & .finder-row[data-match=overlap]{--tone:#cd882b}
+ & .finder-summary{padding:18px!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:7px 10px;align-items:center;cursor:pointer;list-style:none}
+ & .finder-summary::-webkit-details-marker,& .finder-result-settings summary::-webkit-details-marker,& .finder-filters summary::-webkit-details-marker{display:none}
+ & .finder-summary>:is(.finder-meta,strong,.finder-subject){grid-column:1/-1}
+ & .finder-summary>strong{font-size:18px!important;font-weight:650!important;letter-spacing:-.02em;line-height:1.26;overflow-wrap:anywhere;color:var(--dv-ink)!important}
+ & .finder-subject{color:var(--dv-copy)!important;font-size:14px!important;line-height:1.4;overflow-wrap:anywhere}
+ & .finder-meta{justify-content:space-between;gap:8px}
+ & .finder-meta small{font-size:12px!important;color:var(--dv-copy)!important;line-height:1.4!important}
+ & .finder-meta b,& .finder-cutoff small{font-size:12px!important;font-weight:650!important;border-radius:9px;padding:4px 9px;color:var(--dv-ink)!important;background:color-mix(in srgb,var(--tone) 18%,var(--dv-paper))}
+ & .finder-cutoff{font-size:13px;display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-top:6px}
+ & .finder-cutoff b{font-size:15px!important;color:var(--dv-ink)!important}
+ & .finder-expand{margin-top:6px;font-size:13px;font-weight:600;color:var(--dv-accent)}
+ & .finder-expand:after{content:'⌄';margin-left:6px}
+ & .finder-row[open] .finder-expand:after{content:'⌃'}
+ & .finder-extra{padding:16px;background:var(--dv-paper);border-top:1px solid var(--finder-edge)}
+ & .finder-extra .fx-heading{display:flex!important;width:fit-content!important;margin-top:12px!important;padding:0!important}
+ & .finder-extra .fx-heading>span{background:none!important;color:var(--dv-accent)!important;font-size:14px!important;width:auto!important;height:auto!important;white-space:nowrap}
+ & .finder-extra .ds-buttons{margin-top:12px!important}
+ @media(min-width:800px){
+  & .finder-fields{grid-template-columns:1fr 1fr 1fr}
+  & .finder-fields button{grid-column:auto}
+  & .finder-panel[data-mode=marks] .ws-score,& .finder-fields:has([hidden] [data-exam]) .ws-score{grid-column:1/3}
+  & [data-options]{grid-template-columns:repeat(2,minmax(0,1fr))}
+ }
+ @media(max-width:480px){
+  & .finder-filters .ds-fields{grid-template-columns:minmax(0,1fr)}
+  & .finder-summary{padding:15px!important}
+  & .finder-search input::placeholder{font-size:14px}
+  & .finder-fields{gap:10px}
+ }
+ @media(prefers-reduced-motion:no-preference){
+  & :is(.finder-row[open] .finder-extra,.finder-result-settings[open]>div,.finder-filters[open]>div,.finder-guide[open]){animation:work-reveal .22s ease-out}
+ }
+}
+#divastra-decision-mock#divastra-decision-mock#divastra-decision-mock#divastra-decision-mock#divastra-decision-mock [data-screen=find]{
+ & .finder-row[data-match=directory]{--tone:#468295}
+ & .finder-summary{row-gap:6px!important;line-height:1.35!important;box-sizing:border-box!important}
+ & .finder-summary .finder-meta{margin:0!important;padding:0!important}
+ & .finder-summary .finder-subject{font-weight:450!important;margin:0!important}
+ & .finder-expand{display:flex;align-items:center;gap:8px}
+ & .finder-row .finder-expand:after{content:''!important;width:6px;height:6px;transform:rotate(45deg);border:solid currentColor;border-width:0 1.5px 1.5px 0;margin:0 3px 3px 0}
+ & .finder-row[open] .finder-expand:after{transform:rotate(225deg);margin-top:5px}
+ & .finder-filters summary .filter-hint{margin-left:auto}
+ & .finder-filters summary:after{margin-left:3px}
+ & .finder-extra .fx-stat{padding:0!important;margin:0 0 8px!important;min-height:0!important}
+ & .finder-extra .ds-buttons button,& .finder-filters button,& .finder-result-settings button{min-height:44px!important;box-sizing:border-box!important;line-height:1.35!important;padding-block:10px!important}
+ & .finder-result-settings .dv-chip{padding-inline:10px!important;font-size:13px!important}
+ & .finder-extra .ds-buttons{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+ & .finder-extra .ds-buttons select{width:100%!important;min-width:0!important;flex-basis:100%!important}
+ & .finder-extra .ds-buttons button{flex:1 1 auto!important;min-width:0!important;width:auto!important}
+ & .finder-guide a{color:var(--dv-accent)!important}
+ & .finder-result-title [data-basket]:not([hidden]){color:var(--dv-on-action)!important;background:var(--dv-action)!important;min-height:44px}
+ & .finder-row[open]{box-shadow:0 10px 22px -13px color-mix(in srgb,var(--tone) 52%,transparent)!important}
+ & :is(.finder-summary,.finder-filters summary,.finder-result-settings summary):hover{background:color-mix(in srgb,var(--dv-accent) 4%,transparent)}
+ @media(max-width:480px){
+  & .finder-panel{margin:16px 0 12px!important}
+  & .finder-title{margin-bottom:12px}
+  & .finder-guide{padding:18px}
+  & [data-bands] .dv-chip{padding-inline:7px!important}
+  & .finder-summary .finder-meta small{overflow-wrap:anywhere}
+ }
+}
+#divastra-decision-mock#divastra-decision-mock#divastra-decision-mock#divastra-decision-mock#divastra-decision-mock [data-screen=find]{
+ & .finder-summary{padding-block:14px!important;min-height:0!important}
+ & .finder-summary .finder-cutoff,& .finder-summary .finder-expand{margin-top:4px}
+ & .finder-summary>strong{font-size:17px!important}
+ & .finder-summary .finder-meta b{line-height:1.25!important}
+ & .finder-filters .ws-seat>summary{min-height:44px;cursor:pointer}
+ & .finder-extra .fx-heading>span{min-height:40px!important;display:flex!important;align-items:center}
+ & .finder-guide{overscroll-behavior:contain}
+ @media(prefers-reduced-motion:no-preference){
+  & .finder-summary,& .finder-submit,& .finder-i{transition:background-color .2s ease,box-shadow .2s ease}
+ }
+}
 </style></head><body><noscript>Please enable JavaScript to use Divastra.</noscript><style>
 [data-seat-panel]{padding:12px 16px;margin:12px 0;border:1px solid #566aa038;background:#93a1c112;border-radius:18px;min-width:0}
 [data-seat-title]{font-size:14px;cursor:pointer;font-weight:700}
@@ -4420,7 +4555,9 @@ refreshFilters();
 
 find("[data-find-label]").textContent=marks?"JEE Main marks":label;
 find("[data-help]").textContent=marks?"Marks estimate a JEE Main common rank only. Use rank mode for reserved seats.":browse?"Browse both exams by name. Select a rank to check your options.":state.cat==="OPEN"?"Use your common rank for OPEN seats.":"Enter your "+exam+" "+state.cat+" rank, not your CRL.";
-find("#dv-find-title").textContent=browse?"College directory":marks?"JEE Main rank predictor":"College predictor";
+find("#dv-find-title").textContent="Find colleges";
+ finder.querySelector(".finder-panel").dataset.mode=state.findMode;
+ find("[data-find-label]").textContent=marks?"JEE Main marks":regular&&state.cat==="OPEN"?"CRL":label;
  find("[data-find-form] button").textContent=browse?"View matches":marks?"Estimate rank & see colleges":"Find college options";
  find("[name=score]").placeholder=marks?"e.g. 180":regular?"Enter rank":"Enter value";
  find("[data-screen=find]").dataset.finding=state.findMode;
@@ -4471,6 +4608,12 @@ if(person){
  }else reference="";
 }
 const show=hits.slice(0,state.limit);
+ const groupHelp=bands.querySelector('.band-help');
+ const guideNote=find('.finder-guide-note');
+ guideNote.textContent=groupHelp?.querySelector('small')?.textContent||'';
+ groupHelp?.remove();
+ finder.querySelector('.finder-result-settings summary small').textContent=state.band||(person&&!unrestricted?'Profile on':'');
+
 find("[data-result-caption]").textContent=(enabled?(marks?"Estimated CRL "+fmt(lo)+"–"+fmt(hi):label+" "+fmt(lo))+" · ":"")+(hits.length?fmt(hits.length)+" matching seat pools":"No match. Check the exam, quota or search terms.");
 find("[data-load]").hidden=hits.length<=show.length;
 if(!show.length){
@@ -4509,20 +4652,38 @@ const status=find("[data-field=status]").cloneNode(true);status.removeAttribute(
 status.value=state.books[id]?.status||"Considering";
 const save=node("button",""),compare=node("button","");save.className="dv-button dv-secondary";compare.className="dv-button dv-quiet";
 const store=()=>{if(!state.saved.includes(id))state.saved.push(id);Object.assign(state.books[id]??={items:[]},{status:status.value,route:r.route,cat:r.cat,quota:r.quota});};
-const commit=()=>{const control=document.activeElement,idx=[status,save,compare].indexOf(control),key=card.dataset.resumeRow;render();persist();if(idx>=0)find('[data-resume-row="'+key+'"] .ds-buttons')?.children[idx]?.focus({preventScroll:true});};
+const commit=()=>{const control=document.activeElement,idx=[status,save,compare].indexOf(control),key=card.dataset.resumeRow;render();persist();const updated=find('[data-resume-row="'+key+'"] .finder-row');if(updated){updated.open=true;if(idx>=0)updated.querySelector(".ds-buttons")?.children[idx]?.focus({preventScroll:true});}};
 status.onchange=()=>{if(state.saved.includes(id)){store();commit();}};
 save.textContent=state.saved.includes(id)?"Open notes":"Save to Profile";
 save.onclick=()=>{if(state.saved.includes(id)){state.profile=id;go("profile");}else{state.picks??=[...state.saved];store();commit();find("[data-announcer]").textContent=course(id)+" saved to Profile.";}};
 const picked=selectedIds().includes(id);compare.setAttribute("aria-pressed",String(picked));
 compare.textContent=picked?"In comparison ✓":"+ Compare";
 compare.onclick=()=>{state.picks??=[...state.saved];store();state.picks=state.picks.includes(id)?state.picks.filter(x=>x!==id):[...state.picks,id];commit();};
-bar.append(status,save,compare);card.append(info,bar);
+bar.append(status,save,compare);
+ const row=node("details",""),top=node("summary",""),context=node("div",""),summaryName=node("strong",compactInstitute(r.name).replace(/^IIIT\s*\(IIIT\)\s*/i,"IIIT ")),subject=node("span",r.branch.replace(/ \(4 Years, Bachelor of Technology\)$/,""));
+ row.className="finder-row";top.className="finder-summary";context.className="finder-meta";
+ const fit=enabled&&!percent?classify(r):"";
+ row.dataset.match=fit.toLowerCase()||'directory';
+ const poolLabel=(regular?(r.exam==="advanced"?"JEE Advanced":"JEE Main")+" · "+r.cat:routes[route])+" · "+r.quota;
+ const group=node("small",poolLabel);context.append(group);
+ if(fit)context.append(node("b",fit));
+ const cutoff=node("span","");cutoff.className="finder-cutoff";
+ cutoff.append(node("span",percent?"Closing percentile ":"Closing rank "),node("b",percent?Number(r.close).toFixed(2):fmt(r.close)));
+ if(state.saved.includes(id))cutoff.append(node("small",picked?"Comparing":"Saved"));
+ const more=node("span","Details");more.className="finder-expand";
+ subject.className="finder-subject";top.append(context,summaryName,subject,cutoff,more);
+ const details=node("div","");details.className="finder-extra";
+ heading.replaceChildren(node('span','College details ↗'));heading.setAttribute('aria-label','Research '+r.name);
+ info.querySelector('p')?.remove();info.querySelector('.fx-stat strong')?.remove();
+ stat.querySelector('b').textContent='Round '+r.round+(r.open&&!percent?' · Opening rank '+fmt(r.open):'')+(r.branch!==subject.textContent?' · 4-year B.Tech':'');
+ info.append(heading);details.append(info,bar);row.append(top,details);card.append(row);
+ row.addEventListener('toggle',()=>{if(row.open&&row.isConnected)for(const sibling of target.querySelectorAll('.finder-row[open]'))if(sibling!==row)sibling.open=false});
 if(picked){
  const line=node("div","");line.className="journey-next";
  if(selectedIds().length>=2){
   const goNow=node("button","Compare "+selectedIds().length+" selected →");goNow.className="dv-button dv-primary";goNow.dataset.view="compare";line.append(goNow)
  }else line.textContent="Saved to Profile. Select + Compare on another option to see them side by side.";
- card.append(line)
+ details.append(line)
 }
 target.append(card);
 }
@@ -5927,7 +6088,11 @@ if (!note.hidden) { note.scrollIntoView({block:"nearest"}); find("[data-announce
 }
 });
 
-find("[data-lookup]").oninput=e=>{state.search=e.target.value;state.limit=8;if(!state.results&&state.findMode!=="marks"&&!find("[name=score]").value)state.findMode="browse";render();persist();};
+find("[data-lookup]").oninput=e=>{
+ state.search=e.target.value;state.limit=8;state.band="";
+ if(!state.results&&!find("[name=score]").value&&state.findMode!=="marks")state.findMode=state.search.trim()?"browse":"rank";
+ render();persist();
+};
 for(const key of ["exam","cat","quota"])find("[data-"+key+"]").onchange=e=>{
 state[key]=e.target.value;state.band="";state.limit=8;
 if(key==="exam"&&state.findMode==="browse")state.findMode="rank";
@@ -5941,7 +6106,7 @@ event.preventDefault();
 recordTool("find");state.band="";state.limit=8;state.query=state.findMode==="browse"?null:Number(find("[name=score]").value);
 state.results=state.query!==null;
 render();
-find("[data-results]").scrollIntoView({block:"start"});find("[data-announcer]").textContent = find("[data-result-caption]").textContent;
+finder.querySelector(".finder-result-settings").open=false;find("[data-results]").scrollIntoView({block:"start"});find("[data-announcer]").textContent = find("[data-result-caption]").textContent;
 persist();
 });
 const fullFiles={...fileIds,josaa:"1wBwq7X3qEY1zLd-3-0mTXGBQmCJ6iXeK",comedk:"1FuTzuE8AC-5GaoJh_Km_dQ0EwJlqGLop"};
@@ -7798,6 +7963,57 @@ function refreshFilters(){
 }
 finder.querySelector('[data-find-form]').addEventListener('submit',()=>{filterBox.open=false});
 finder.querySelector('[data-results]').append(finder.querySelector('.advice'));
+(()=>{
+ const heading=finder.querySelector('.brand-finder'),query=find('[data-lookup]'),search=query.closest('label'),fields=find('[data-find-form]');
+ const create=(name,cls,text='')=>{const n=node(name,text);n.className=cls;return n};
+ const info=create('button','finder-i','i');info.type='button';info.setAttribute('aria-label','How college predictions work');info.setAttribute('aria-haspopup','dialog');
+ const title=find('#dv-find-title'),titleRow=create('div','finder-title');
+ titleRow.append(title,info);
+ heading.className='finder-head';
+ search.className='finder-search';query.placeholder='College, city or branch';query.enterKeyHint='search';
+ const submit=create('button','finder-submit','→');submit.type='button';submit.setAttribute('aria-label','Show college matches');
+ const bar=create('div','finder-bar');bar.append(search,submit);
+ heading.replaceChildren(titleRow,bar);
+ const run=()=>{
+  query.blur();
+  if(!state.results&&(!find('[name=score]').value||state.findMode==='browse')){state.findMode='browse';state.query=null;render();persist()}
+  else if(!state.results){fields.requestSubmit();return}
+  find('[data-results]').scrollIntoView({block:'start'});
+ };
+ submit.onclick=run;
+ query.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();run()}});
+ const panel=finder.querySelector('.ds-search');panel.className='finder-panel';
+ const top=panel.querySelector('.fc-top'),modes=top.querySelector('.dv-priorities');
+ modes.className='finder-switch';top.className='finder-top';
+ const rank=find('[data-find-mode=rank]'),marks=find('[data-find-mode=marks]'),browse=find('[data-find-mode=browse]');
+ rank.textContent='By rank';marks.textContent='By marks';browse.textContent='Browse';
+ const history=panel.querySelector('.research-shelf'),foot=panel.querySelector('.fc-foot');
+ const guide=create('dialog','finder-guide');guide.setAttribute('aria-labelledby','finder-help-title');
+ const guideTitle=create('h2','','How to read the results');guideTitle.id='finder-help-title';
+ const close=create('button','dv-button dv-secondary','Got it');close.type='button';close.onclick=()=>guide.close();
+ const coverage=find('[data-coverage]'),source=find('[data-source]'),note=create('p','finder-guide-note');
+ guide.append(guideTitle,create('p','','CRL is your Common Rank List position. For reserved seats, use the corresponding category rank. AI means All India, HS means Home State and OS means Other State.'),find('[data-help]'),create('h3','','2026 cutoff coverage'),coverage,note,create('p','','Check domicile, quota and programme eligibility with the counselling authority.'),source,close);
+ finder.append(guide);info.onclick=()=>guide.showModal();
+ guide.onclick=e=>{if(e.target===guide){const b=guide.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)guide.close()}};
+ panel.after(filterBox,history);
+ foot.remove();
+ fields.className='finder-fields';
+ filterBox.className='finder-filters';
+ const results=find('[data-results]'),settings=create('details','finder-result-settings'),summary=create('summary','');
+ const head=results.querySelector('.dv-section-head'),profileLink=head.querySelector('button');
+ const titleLabel=find('#dv-results-title'),caption=find('[data-result-caption]');
+ 
+ const line=create('div','finder-result-title');line.append(caption);
+ summary.append(titleLabel,create('small',''));
+ const controls=find('.rs-actions');controls.append(profileLink);
+ settings.append(summary,find('[data-prefs]'),find('[data-bands]'),controls);
+ const shortcut=controls.querySelector('[data-basket]');line.append(shortcut);
+ head.replaceWith(line,settings);
+ const advise=results.querySelector('.advice');
+ if(advise)settings.append(advise);
+ results.querySelector('.dv-actions')&&settings.append(results.querySelector('.dv-actions'));
+})();
+
 const pairForm=find('[data-vs]'),fitWork=find('[data-fit-work]'),fitTable=find('.dv-fit-scroll');
 const editPair=node('details','');editPair.className='pair-edit';editPair.open=true;
 const editSummary=node('summary','Compare by name');

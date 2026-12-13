@@ -2907,7 +2907,9 @@ refreshFilters();
 
 find("[data-find-label]").textContent=marks?"JEE Main marks":label;
 find("[data-help]").textContent=marks?"Marks estimate a JEE Main common rank only. Use rank mode for reserved seats.":browse?"Browse both exams by name. Select a rank to check your options.":state.cat==="OPEN"?"Use your common rank for OPEN seats.":"Enter your "+exam+" "+state.cat+" rank, not your CRL.";
-find("#dv-find-title").textContent=browse?"College directory":marks?"JEE Main rank predictor":"College predictor";
+find("#dv-find-title").textContent="Find colleges";
+ finder.querySelector(".finder-panel").dataset.mode=state.findMode;
+ find("[data-find-label]").textContent=marks?"JEE Main marks":regular&&state.cat==="OPEN"?"CRL":label;
  find("[data-find-form] button").textContent=browse?"View matches":marks?"Estimate rank & see colleges":"Find college options";
  find("[name=score]").placeholder=marks?"e.g. 180":regular?"Enter rank":"Enter value";
  find("[data-screen=find]").dataset.finding=state.findMode;
@@ -2958,6 +2960,12 @@ if(person){
  }else reference="";
 }
 const show=hits.slice(0,state.limit);
+ const groupHelp=bands.querySelector('.band-help');
+ const guideNote=find('.finder-guide-note');
+ guideNote.textContent=groupHelp?.querySelector('small')?.textContent||'';
+ groupHelp?.remove();
+ finder.querySelector('.finder-result-settings summary small').textContent=state.band||(person&&!unrestricted?'Profile on':'');
+
 find("[data-result-caption]").textContent=(enabled?(marks?"Estimated CRL "+fmt(lo)+"–"+fmt(hi):label+" "+fmt(lo))+" · ":"")+(hits.length?fmt(hits.length)+" matching seat pools":"No match. Check the exam, quota or search terms.");
 find("[data-load]").hidden=hits.length<=show.length;
 if(!show.length){
@@ -2996,20 +3004,38 @@ const status=find("[data-field=status]").cloneNode(true);status.removeAttribute(
 status.value=state.books[id]?.status||"Considering";
 const save=node("button",""),compare=node("button","");save.className="dv-button dv-secondary";compare.className="dv-button dv-quiet";
 const store=()=>{if(!state.saved.includes(id))state.saved.push(id);Object.assign(state.books[id]??={items:[]},{status:status.value,route:r.route,cat:r.cat,quota:r.quota});};
-const commit=()=>{const control=document.activeElement,idx=[status,save,compare].indexOf(control),key=card.dataset.resumeRow;render();persist();if(idx>=0)find('[data-resume-row="'+key+'"] .ds-buttons')?.children[idx]?.focus({preventScroll:true});};
+const commit=()=>{const control=document.activeElement,idx=[status,save,compare].indexOf(control),key=card.dataset.resumeRow;render();persist();const updated=find('[data-resume-row="'+key+'"] .finder-row');if(updated){updated.open=true;if(idx>=0)updated.querySelector(".ds-buttons")?.children[idx]?.focus({preventScroll:true});}};
 status.onchange=()=>{if(state.saved.includes(id)){store();commit();}};
 save.textContent=state.saved.includes(id)?"Open notes":"Save to Profile";
 save.onclick=()=>{if(state.saved.includes(id)){state.profile=id;go("profile");}else{state.picks??=[...state.saved];store();commit();find("[data-announcer]").textContent=course(id)+" saved to Profile.";}};
 const picked=selectedIds().includes(id);compare.setAttribute("aria-pressed",String(picked));
 compare.textContent=picked?"In comparison ✓":"+ Compare";
 compare.onclick=()=>{state.picks??=[...state.saved];store();state.picks=state.picks.includes(id)?state.picks.filter(x=>x!==id):[...state.picks,id];commit();};
-bar.append(status,save,compare);card.append(info,bar);
+bar.append(status,save,compare);
+ const row=node("details",""),top=node("summary",""),context=node("div",""),summaryName=node("strong",compactInstitute(r.name).replace(/^IIIT\s*\(IIIT\)\s*/i,"IIIT ")),subject=node("span",r.branch.replace(/ \(4 Years, Bachelor of Technology\)$/,""));
+ row.className="finder-row";top.className="finder-summary";context.className="finder-meta";
+ const fit=enabled&&!percent?classify(r):"";
+ row.dataset.match=fit.toLowerCase()||'directory';
+ const poolLabel=(regular?(r.exam==="advanced"?"JEE Advanced":"JEE Main")+" · "+r.cat:routes[route])+" · "+r.quota;
+ const group=node("small",poolLabel);context.append(group);
+ if(fit)context.append(node("b",fit));
+ const cutoff=node("span","");cutoff.className="finder-cutoff";
+ cutoff.append(node("span",percent?"Closing percentile ":"Closing rank "),node("b",percent?Number(r.close).toFixed(2):fmt(r.close)));
+ if(state.saved.includes(id))cutoff.append(node("small",picked?"Comparing":"Saved"));
+ const more=node("span","Details");more.className="finder-expand";
+ subject.className="finder-subject";top.append(context,summaryName,subject,cutoff,more);
+ const details=node("div","");details.className="finder-extra";
+ heading.replaceChildren(node('span','College details ↗'));heading.setAttribute('aria-label','Research '+r.name);
+ info.querySelector('p')?.remove();info.querySelector('.fx-stat strong')?.remove();
+ stat.querySelector('b').textContent='Round '+r.round+(r.open&&!percent?' · Opening rank '+fmt(r.open):'')+(r.branch!==subject.textContent?' · 4-year B.Tech':'');
+ info.append(heading);details.append(info,bar);row.append(top,details);card.append(row);
+ row.addEventListener('toggle',()=>{if(row.open&&row.isConnected)for(const sibling of target.querySelectorAll('.finder-row[open]'))if(sibling!==row)sibling.open=false});
 if(picked){
  const line=node("div","");line.className="journey-next";
  if(selectedIds().length>=2){
   const goNow=node("button","Compare "+selectedIds().length+" selected →");goNow.className="dv-button dv-primary";goNow.dataset.view="compare";line.append(goNow)
  }else line.textContent="Saved to Profile. Select + Compare on another option to see them side by side.";
- card.append(line)
+ details.append(line)
 }
 target.append(card);
 }
@@ -4414,7 +4440,11 @@ if (!note.hidden) { note.scrollIntoView({block:"nearest"}); find("[data-announce
 }
 });
 
-find("[data-lookup]").oninput=e=>{state.search=e.target.value;state.limit=8;if(!state.results&&state.findMode!=="marks"&&!find("[name=score]").value)state.findMode="browse";render();persist();};
+find("[data-lookup]").oninput=e=>{
+ state.search=e.target.value;state.limit=8;state.band="";
+ if(!state.results&&!find("[name=score]").value&&state.findMode!=="marks")state.findMode=state.search.trim()?"browse":"rank";
+ render();persist();
+};
 for(const key of ["exam","cat","quota"])find("[data-"+key+"]").onchange=e=>{
 state[key]=e.target.value;state.band="";state.limit=8;
 if(key==="exam"&&state.findMode==="browse")state.findMode="rank";
@@ -4428,7 +4458,7 @@ event.preventDefault();
 recordTool("find");state.band="";state.limit=8;state.query=state.findMode==="browse"?null:Number(find("[name=score]").value);
 state.results=state.query!==null;
 render();
-find("[data-results]").scrollIntoView({block:"start"});find("[data-announcer]").textContent = find("[data-result-caption]").textContent;
+finder.querySelector(".finder-result-settings").open=false;find("[data-results]").scrollIntoView({block:"start"});find("[data-announcer]").textContent = find("[data-result-caption]").textContent;
 persist();
 });
 const fullFiles={...fileIds,josaa:"1wBwq7X3qEY1zLd-3-0mTXGBQmCJ6iXeK",comedk:"1FuTzuE8AC-5GaoJh_Km_dQ0EwJlqGLop"};
@@ -6285,6 +6315,57 @@ function refreshFilters(){
 }
 finder.querySelector('[data-find-form]').addEventListener('submit',()=>{filterBox.open=false});
 finder.querySelector('[data-results]').append(finder.querySelector('.advice'));
+(()=>{
+ const heading=finder.querySelector('.brand-finder'),query=find('[data-lookup]'),search=query.closest('label'),fields=find('[data-find-form]');
+ const create=(name,cls,text='')=>{const n=node(name,text);n.className=cls;return n};
+ const info=create('button','finder-i','i');info.type='button';info.setAttribute('aria-label','How college predictions work');info.setAttribute('aria-haspopup','dialog');
+ const title=find('#dv-find-title'),titleRow=create('div','finder-title');
+ titleRow.append(title,info);
+ heading.className='finder-head';
+ search.className='finder-search';query.placeholder='College, city or branch';query.enterKeyHint='search';
+ const submit=create('button','finder-submit','→');submit.type='button';submit.setAttribute('aria-label','Show college matches');
+ const bar=create('div','finder-bar');bar.append(search,submit);
+ heading.replaceChildren(titleRow,bar);
+ const run=()=>{
+  query.blur();
+  if(!state.results&&(!find('[name=score]').value||state.findMode==='browse')){state.findMode='browse';state.query=null;render();persist()}
+  else if(!state.results){fields.requestSubmit();return}
+  find('[data-results]').scrollIntoView({block:'start'});
+ };
+ submit.onclick=run;
+ query.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();run()}});
+ const panel=finder.querySelector('.ds-search');panel.className='finder-panel';
+ const top=panel.querySelector('.fc-top'),modes=top.querySelector('.dv-priorities');
+ modes.className='finder-switch';top.className='finder-top';
+ const rank=find('[data-find-mode=rank]'),marks=find('[data-find-mode=marks]'),browse=find('[data-find-mode=browse]');
+ rank.textContent='By rank';marks.textContent='By marks';browse.textContent='Browse';
+ const history=panel.querySelector('.research-shelf'),foot=panel.querySelector('.fc-foot');
+ const guide=create('dialog','finder-guide');guide.setAttribute('aria-labelledby','finder-help-title');
+ const guideTitle=create('h2','','How to read the results');guideTitle.id='finder-help-title';
+ const close=create('button','dv-button dv-secondary','Got it');close.type='button';close.onclick=()=>guide.close();
+ const coverage=find('[data-coverage]'),source=find('[data-source]'),note=create('p','finder-guide-note');
+ guide.append(guideTitle,create('p','','CRL is your Common Rank List position. For reserved seats, use the corresponding category rank. AI means All India, HS means Home State and OS means Other State.'),find('[data-help]'),create('h3','','2026 cutoff coverage'),coverage,note,create('p','','Check domicile, quota and programme eligibility with the counselling authority.'),source,close);
+ finder.append(guide);info.onclick=()=>guide.showModal();
+ guide.onclick=e=>{if(e.target===guide){const b=guide.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)guide.close()}};
+ panel.after(filterBox,history);
+ foot.remove();
+ fields.className='finder-fields';
+ filterBox.className='finder-filters';
+ const results=find('[data-results]'),settings=create('details','finder-result-settings'),summary=create('summary','');
+ const head=results.querySelector('.dv-section-head'),profileLink=head.querySelector('button');
+ const titleLabel=find('#dv-results-title'),caption=find('[data-result-caption]');
+ 
+ const line=create('div','finder-result-title');line.append(caption);
+ summary.append(titleLabel,create('small',''));
+ const controls=find('.rs-actions');controls.append(profileLink);
+ settings.append(summary,find('[data-prefs]'),find('[data-bands]'),controls);
+ const shortcut=controls.querySelector('[data-basket]');line.append(shortcut);
+ head.replaceWith(line,settings);
+ const advise=results.querySelector('.advice');
+ if(advise)settings.append(advise);
+ results.querySelector('.dv-actions')&&settings.append(results.querySelector('.dv-actions'));
+})();
+
 const pairForm=find('[data-vs]'),fitWork=find('[data-fit-work]'),fitTable=find('.dv-fit-scroll');
 const editPair=node('details','');editPair.className='pair-edit';editPair.open=true;
 const editSummary=node('summary','Compare by name');
