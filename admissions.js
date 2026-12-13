@@ -3012,11 +3012,104 @@ target.append(card);
 }
 }
 all(".ds-shelf button").forEach((b,i)=>b.dataset.symbol=["⇄","↗","◎","⌕","▦","≡","₹","01","◷","▥","%"][i]);
-find("[data-app-search]").oninput=e=>{
-const cards=all(".ds-shelf button");
-for(const card of cards)card.hidden=!(card.textContent+" "+(card.closest(".ws-set")?.querySelector("h2").textContent||"")).toLowerCase().includes(e.target.value.trim().toLowerCase());
-find("[data-no-app]").hidden=cards.some(c=>!c.hidden);
-};
+(() => {
+ const page=find('[data-screen=tools]'),banner=page.querySelector('.brand-library'),shelf=page.querySelector('.ds-shelf');
+ const search=page.querySelector('[data-app-search]'),empty=page.querySelector('[data-no-app]');
+ const categories=['Explore','Colleges','Planning','Study','All tools'];
+ const entries=[
+  [1,'Compare colleges','Weigh fees, branches and campus life side by side.','shortlist priorities vs comparison dashboard choice filling','#7754b5'],
+  [1,'JEE Main rank predictor','Turn marks into an estimated rank range.','score percentile jee mains','#356bd5'],
+  [1,'College predictor','Find colleges by JEE Main or Advanced rank.','iit nit iiit cutoff cutoffs josaa','#087e72'],
+  [1,'College directory','Browse institutes, branches and quotas.','search list seats courses','#ad5b27'],
+  [2,'Application planner','Track deadlines in a calendar or to-do list.','dates reminder tasks admission','#147867'],
+  [2,'College notebooks','Keep notes, contacts and links together.','wishlist save profile applications status','#526bc0'],
+  [2,'College cost planner','Estimate fees, living costs and scholarships.','budget tuition annual expenses money','#a75136'],
+  [2,'Choice order','Arrange your shortlist for choice filling.','preferences preference list counselling josaa','#8855ac'],
+  [3,'Focus timer','Set a quiet study interval.','pomodoro minutes stopwatch','#8251ac'],
+  [3,'Mock test log','Track scores and revision notes.','marks progress exams practice','#256aa5'],
+  [3,'Board percentage','Calculate your five-subject average.','calculator class 12 boards percent','#177969']
+ ];
+ const tools=[...shelf.querySelectorAll('button')];
+ const make=(tag,cls,text='')=>{const e=node(tag,text);e.className=cls;return e};
+ const button=(cls,text)=>{const b=make('button',cls,text);b.type='button';return b};
+ const controls=make('div','shop-categories');controls.setAttribute('role','group');controls.setAttribute('aria-label','Tool categories');
+ const status=make('p','shop-status');status.setAttribute('role','status');
+ const header=make('div','shop-heading'),box=make('label','shop-search');
+ box.innerHTML='<svg aria-hidden="true" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>';
+ search.placeholder='Search all tools';box.append(search);
+ header.append(banner.querySelector('h1'),box);
+ banner.replaceWith(header,controls,status);
+ const library=make('div','shop-library');shelf.replaceWith(library);
+ const list=make('div','shop-list'),bar=make('div','shop-bar'),title=make('h2',''),more=button('shop-link','View all →');
+ bar.append(title,more);list.append(bar);
+ const art=make('span','shop-art');
+ art.setAttribute('aria-hidden','true');
+ art.innerHTML=`<svg viewBox="0 0 210 210" fill="none">
+ <circle cx="103" cy="110" r="90" stroke="#fff" stroke-opacity=".18" stroke-dasharray="3 6"/>
+ <circle cx="105" cy="105" r="75" fill="#e3c3ff" fill-opacity=".11"/>
+ <g transform="rotate(-12 85 112)"><rect x="25" y="37" width="115" height="144" rx="14" fill="#bab2f9"/><rect x="25" y="32" width="115" height="144" rx="14" fill="#edeaff"/>
+ <path d="M43 54h58M43 66h32" stroke="#9691ce" stroke-width="6" stroke-linecap="round"/>
+ <path d="M43 122V96m16 26V82m16 40V92" stroke="#8e81da" stroke-width="9" stroke-linecap="round"/></g>
+ <g transform="rotate(9 126 109)"><rect x="79" y="56" width="108" height="132" rx="14" fill="#aba3eb"/><rect x="79" y="51" width="108" height="132" rx="14" fill="#fffbef"/>
+ <path d="M96 82l23-12 23 12H96zm3 25h40m-36-18v12m11-12v12m11-12v12m10-12v12" stroke="#4f4997" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M98 128h68M98 143h68M98 158h68" stroke="#e2dfec" stroke-width="7" stroke-linecap="round"/>
+ <path d="M98 128h53M98 143h36M98 158h60" stroke="#5a52b1" stroke-width="7" stroke-linecap="round"/>
+ <circle cx="169" cy="61" r="20" fill="#76e5c3"/><path d="m160 61 6 6 12-13" stroke="#154c57" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+ <path d="m137 6 4 12 12 4-12 4-4 12-4-12-12-4 12-4zM24 143l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#ffdfa0"/></svg>`;
+ const feature=tools[0];
+ const icons=[];
+ tools.forEach((el,i)=>{
+  const [group,name,desc,keywords,tint]=entries[i];
+  const icon=make('span','shop-icon');icon.style.setProperty('--tile',tint);
+  const original=el.querySelector('svg,i');
+  if(original)icon.append(original);else icon.textContent=el.dataset.symbol;
+  icons.push(icon);
+  const text=make('span','shop-copy');
+  text.append(make('strong','',name),make('span','',desc));
+  el.className='shop-tool';el.type='button';el.dataset.keywords=[name,desc,keywords,categories[group]].join(' ').toLowerCase();
+  el.replaceChildren(icon,text,make('span','shop-go','›'));list.append(el);
+ });
+ const badge=make('small','shop-badge','✦  FEATURED'),cta=make('b','shop-cta','Open dashboard  →');
+ feature.querySelector('.shop-copy').prepend(badge);feature.querySelector('.shop-copy').append(cta);feature.append(art);
+ const collections=make('div','shop-collections');
+ for(const [group,label,start] of [[2,'Planning',4],[3,'Study',8]]){
+  const tile=button('shop-group',''),stack=make('span','shop-stack');
+  stack.setAttribute('aria-hidden','true');
+  for(const icon of icons.slice(start,start+3))stack.append(icon.cloneNode(true));
+  const copy=make('span','shop-copy');
+  copy.append(make('strong','',label),make('span','',group===2?'Deadlines, costs & choices':'Focus, mock tests & marks'));
+  tile.append(stack,copy,make('span','shop-go','›'));tile.onclick=()=>select(group,true);
+  collections.append(tile);
+ }
+ library.append(list,collections);
+ const reset=button('shop-link','Clear search');reset.onclick=()=>{search.value='';paint();search.focus()};
+ empty.replaceChildren(document.createTextNode('No tools found. Try “rank”, “fees” or “timer”. '),reset);
+ let current=0;
+ const tabs=categories.map((label,i)=>{const tab=button('shop-tab',label);tab.onclick=()=>select(i);controls.append(tab);return tab});
+ function select(i,focus=false){
+  current=i;search.value='';paint();
+  if(focus){tabs[i].focus({preventScroll:true});controls.scrollIntoView({block:'nearest'})}
+ }
+ function paint(){
+  const q=search.value.toLowerCase().trim(),home=current===0&&!q;
+  tabs.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===(q?4:current))));
+  library.classList.toggle('is-explore',home);
+  if(home)library.prepend(feature);else bar.after(feature);
+  let count=0;
+  tools.forEach((el,i)=>{
+   const visible=q?q.split(/\s+/).every(word=>el.dataset.keywords.includes(word)):home?i<=3:current===4||entries[i][0]===current;
+   el.hidden=!visible;if(visible)count++;
+  });
+  collections.hidden=!home;more.hidden=!home;
+  title.textContent=q?count+' matching tool'+(count===1?'':'s'):home?'Find colleges':categories[current]+' · '+count;
+  status.textContent=q?title.textContent:'';
+  library.hidden=!count;empty.hidden=!!count;
+ }
+ more.onclick=()=>select(4,true);
+ search.oninput=paint;
+ paint();
+})();
+
 for(const launch of all("[data-launch]"))launch.onclick=()=>{
 clearExtra();Object.assign(state,{route:"josaa",findMode:launch.dataset.launch,exam:"main",cat:"OPEN",quota:"",search:"",results:false,query:null,limit:8});
 find("[name=score]").value="";student.use(launch.dataset.launch);go("find");
@@ -5582,7 +5675,7 @@ function setupUniversal(){
  nav("Application fee discount codes","codes","partner coupons");
  nav("Counselling","counselling");nav("Comparison dashboard","compare","compare colleges");nav("Profile","desk","notebooks shortlist");nav("Free tools","tools");nav("Home","home");
  for(const [id,g] of Object.entries(guides))entry("Preference lists",g[0]+" PDF","₹501 · Preference list",()=>{state.guide=id;find("[data-guide-return]").dataset.view="counselling";find("[data-guide-return]").textContent="← Counselling";go("guides")},"register guides");
- for(const button of all("[data-screen=tools] button"))if(!["compare","desk"].includes(button.dataset.view)&&button.querySelector("strong"))entry("Tools & services",button.querySelector("strong").textContent,button.querySelector("span")?.textContent||"",()=>button.click());
+ for(const button of all("[data-screen=tools] .shop-tool"))if(!["compare","desk"].includes(button.dataset.view)&&button.querySelector("strong"))entry("Tools & services",button.querySelector("strong").textContent,button.querySelector(".shop-copy>span")?.textContent||"",()=>button.click(),button.dataset.keywords);
  entry("Profile","My Counselling Brief","Preview and download",()=>{go("desk");find("[data-brief]").click()},"questions session");
  entry("Profile","Application progress board","Track admissions",()=>{go("desk");const board=find(".daily-progress");board.hidden=false;board.open=true;requestAnimationFrame(()=>board.scrollIntoView({block:"center"}))});
  if(query.length>=2){
