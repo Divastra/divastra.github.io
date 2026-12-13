@@ -555,6 +555,146 @@
  &>summary::after{content:''!important;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-3px 3px 0}
  &[open]>summary::after{transform:rotate(225deg);margin-top:3px}
 }
+</style><style>#divastra-decision-mock#divastra-decision-mock#divastra-decision-mock#divastra-decision-mock {
+ & .dv-screen:is([data-screen=session],[data-screen=guides],[data-screen=codes]){
+  --service-line:color-mix(in srgb,var(--dv-ink) 16%,var(--dv-paper));
+  --service-shadow:0 8px 26px -14px #18284940;
+  &>button:first-child,& [data-guide-return]{margin:0 0 10px!important;height:auto!important;min-height:36px!important;padding:0 6px!important}
+  & h1{line-height:1.14!important;font-size:clamp(28px,3.4vw,46px)!important;letter-spacing:-.035em!important;max-width:none!important}
+  & .service-more,&>.dv-pop,& .choice-notes>.dv-pop{
+   background:var(--dv-paper)!important;border:1px solid var(--service-line)!important;border-radius:16px!important;margin:10px 0!important;padding:0 clamp(14px,2vw,22px)!important;box-shadow:0 3px 8px -6px #15264130
+  }
+  & .choice-notes{margin:0!important;padding:0!important;display:block!important}
+  & .service-more>summary,&>.dv-pop>summary,& .choice-notes>.dv-pop>summary{min-height:54px!important;padding-block:14px!important;box-sizing:border-box!important;font-size:15px!important;font-weight:600;line-height:1.42!important;cursor:pointer}
+  & .service-more>summary{display:flex;align-items:center;justify-content:space-between;gap:14px;list-style:none}
+  & .service-more>summary::after{content:'';width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 4px 4px;flex:none}
+  & .service-more[open]>summary::after{transform:rotate(225deg);margin-top:6px}
+  & .service-more[open]{padding-bottom:18px!important}
+  & .service-more>:is(.dv-story,.dv-edition-delivery,.dv-route-note,.dv-slip,.mentor-letter){padding:4px 0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important}
+  & .service-more [hidden]{display:none!important}
+  & .service-more :is(input,select){max-width:100%;min-height:44px;font-size:16px!important}
+  & .dv-walk li{line-height:1.55!important}
+ }
+ & [data-screen=session]{
+  & .dv-private{margin:0!important;padding:clamp(22px,4vw,48px)!important;border-radius:23px!important;gap:26px!important;background:radial-gradient(ellipse at 95% 10%,#415485,transparent 70%),#172545!important;box-shadow:var(--service-shadow)!important}
+  & .dv-private h1{margin:18px 0 12px!important}
+  & .dv-private h1 em{display:block;color:#ffe2a6!important;font-style:normal!important}
+  & .dv-private h1 em:after{display:none!important}
+  & .dv-private p{max-width:48ch!important;line-height:1.55!important;margin:0!important;font-weight:450!important}
+  & .dv-reserve{margin:22px 0 10px!important}
+  & .dv-reserve button{min-height:48px!important;padding-inline:24px!important}
+  & .dv-private .session-window{margin:0!important;max-width:none!important;font-size:13px!important}
+  & .pr-guidance{padding:clamp(18px,2vw,28px)!important;margin:22px 0!important;border:1px solid var(--service-line)!important;border-radius:20px;background:var(--dv-paper);box-shadow:var(--service-shadow)}
+  & .pr-guidance h2{font-size:clamp(20px,2vw,25px)!important;margin:0 0 14px!important}
+  & .pr-guidance ol{margin:0!important;gap:16px!important}
+  & .pr-guidance>p{margin:16px 0 0!important;font-size:14px!important}
+  & .feedback-only{display:block!important;max-width:none!important;margin:20px 0!important}
+  & .mentor-feedback{margin:0!important;padding:18px!important;border:1px solid var(--service-line)!important;border-radius:18px!important;background:var(--dv-paper)!important}
+  & .dv-actions{margin-top:22px!important}
+ }
+ & [data-screen=guides]{
+  & .dv-edition-nav{margin:0 0 14px!important;gap:6px!important}
+  & .dv-edition-spread{margin:0 0 20px!important;display:grid!important;grid-template-columns:minmax(0,34%) minmax(0,1fr)!important;align-items:center!important;border-radius:22px!important;box-shadow:var(--service-shadow)!important;position:relative;overflow:hidden}
+  & .dv-edition-copy{padding:clamp(24px,3vw,40px)!important}
+  & .dv-edition-copy .dv-kicker{margin:0!important;line-height:1.35!important}
+  & .dv-edition-copy h1{margin:13px 0!important;font-size:clamp(26px,3vw,38px)!important}
+  & [data-guide-description]{line-height:1.5!important;max-width:48ch!important;font-size:16px!important;margin:0!important}
+  & .dv-edition-price{min-height:0!important;margin:10px 0 16px!important}
+  & .dv-edition-copy .dv-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;margin:0!important;max-width:490px}
+  & .dv-edition-copy .dv-actions a{min-width:0!important;padding:10px 6px!important;min-height:48px!important;box-sizing:border-box!important}
+  & .dv-edition-copy [data-full-pdf]{background:#ffffff13!important;border:1px solid #ffffff80!important;color:white!important}
+  & .service-sample:not([hidden]){display:flex!important;align-items:center;justify-content:center;color:#ffebc5!important;font-size:14px!important;font-weight:600;min-height:44px!important;margin:4px 0 0!important;width:100%!important;max-width:490px}
+  & .route-window{font-size:13px!important;line-height:1.5!important;color:#f5f5fe!important;margin:12px 0 0!important}
+  & .service-sample:not([hidden])+.route-window{margin-top:2px!important}
+  & [data-pdf-status]:not([hidden]){margin-bottom:20px!important}
+ }
+ & [data-screen=codes]{
+  max-width:890px!important;margin-inline:auto!important;
+  & .dv-wallet{display:block!important;margin:0 0 18px!important;padding:0!important;background:none!important;border:none!important;box-shadow:none!important;color:var(--dv-ink)!important}
+  & .dv-wallet:before,& .dv-wallet:after,& .dv-wallet small{display:none!important}
+  & .dv-wallet h1{margin:6px 0 10px!important;color:var(--dv-ink)!important;max-width:none!important}
+  & .dv-wallet p{margin:0!important;max-width:66ch!important;font-size:15px!important;line-height:1.55!important;color:var(--dv-copy)!important}
+  & .dv-passes{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;margin:0 0 16px!important}
+  & .dv-passes>div{min-width:0!important;border:none!important;background:none!important;box-shadow:none!important;border-radius:14px!important}
+  & .dv-passes button{display:flex!important;flex-direction:column;align-items:flex-start!important;justify-content:center!important;gap:3px!important;padding:12px 14px!important;width:100%!important;height:100%!important;min-height:70px!important;text-align:left!important;border:1px solid var(--service-line)!important;border-radius:14px!important;background:var(--dv-paper)!important;color:var(--dv-ink)!important}
+  & .dv-passes button[aria-pressed=true]{background:#155752!important;color:#fff!important;border-color:#155752!important}
+  & .dv-passes button>*{color:inherit!important;margin:0!important;line-height:1.35!important}
+  & .dv-passes button b{font-size:15px!important}
+  & .dv-passes button span,& .dv-passes button small{font-size:13px!important}
+  & .dv-passes button small:empty{display:none}
+  & .dv-passes button:has(small:not(:empty)) span{display:none!important}
+  & .dv-pass{padding:clamp(18px,3vw,32px)!important;margin:0 0 20px!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px 16px!important;align-items:center!important;border-radius:20px!important;box-shadow:var(--service-shadow)!important;max-width:none!important;width:100%!important;box-sizing:border-box!important;color:#173b3a!important;background:linear-gradient(120deg,#d4f1e8,#fff4da)!important}
+  & .dv-pass>*{margin:0!important;min-width:0}
+  & .dv-pass :is(small,strong,[data-pass-detail]){grid-column:1!important;color:#163f40!important}
+  & .dv-pass button{grid-column:2!important;grid-row:1/3!important;min-height:52px;background:#ffffffb0!important;border:1px dashed #38766e!important;border-radius:12px;padding:8px 12px!important}
+  & .dv-pass button code{color:#163f40!important}
+  & .dv-pass .pr-apply{grid-area:3/2!important;background:#155752!important;color:#fff!important;display:flex!important;align-items:center;justify-content:center;min-height:46px;border-radius:12px!important;font-weight:650}
+  & .dv-pass[data-past=true] [data-pass-detail]{font-weight:bold}
+  & .dv-slip{color:var(--dv-ink)!important}
+  & .dv-route-note{color:var(--dv-ink)!important}
+ }
+ @media(max-width:760px){
+  & [data-screen=session]{
+   & .dv-private{display:grid!important;grid-template-columns:1fr!important;padding:20px!important;gap:0!important}
+   & .dv-private>div:first-child{display:contents!important}
+   & .dv-private .dv-premium{justify-self:start}
+   & .dv-private h1{font-size:27px!important}
+   & .dv-private p{font-size:15px!important}
+   & .dv-portrait{grid-row:4!important;grid-column:1!important;margin:16px 0 0!important;min-height:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;display:grid!important;grid-template-columns:64px 1fr!important;grid-template-rows:auto auto!important;gap:1px 12px!important;text-align:left!important}
+   & .meet-heading{grid-column:2!important;grid-row:1!important;align-self:end!important;padding:0!important;margin:0!important;justify-content:flex-start!important;gap:8px}
+   & .dv-portrait .hand-name{display:none!important}
+   & .dv-portrait [data-mentor]{grid-column:1!important;grid-row:1/3!important;width:64px!important;height:64px!important;margin:0!important}
+   & .dv-portrait [data-mentor] img{max-width:100%!important;max-height:100%!important}
+   & .dv-portrait small{grid-area:2/2!important;align-self:start!important;margin:0!important;text-align:left!important;justify-self:start!important}
+   & .dv-reserve{margin:18px 0 10px!important}
+   & .dv-reserve button{width:100%!important}
+   & .session-window{text-align:center!important}
+  }
+  & [data-screen=guides]{
+   & .dv-edition-spread{display:block!important}
+   & .dv-edition-art{position:absolute!important;right:8px!important;top:14px!important;width:82px!important;height:117px!important;min-height:0!important;background:none!important;pointer-events:none}
+   & .dv-edition-book{scale:.68;flex-shrink:0}
+   & .dv-edition-copy{padding:18px!important}
+   & .dv-edition-copy h1{font-size:23px!important;max-width:calc(100% - 70px)!important;margin:12px 0 20px!important}
+   & [data-guide-description]{font-size:15px!important}
+   & .dv-edition-copy .dv-kicker{font-size:12px!important;max-width:calc(100% - 66px)!important}
+   & .dv-route-tabs{max-width:100%!important;overflow-x:auto!important;scrollbar-width:none}
+   & .dv-route-tabs button{min-height:44px!important}
+   & .dv-edition-nav [data-guide-return]{margin:0!important}
+  }
+  & [data-screen=codes]{
+   & .dv-passes{grid-template-columns:1fr 1fr!important}
+   & .dv-passes button{padding:10px!important}
+   & .dv-pass{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important}
+   & .dv-pass strong{font-size:28px!important}
+   & .dv-pass button{margin-top:6px!important}
+  }
+ }
+}
+@media(max-width:760px){
+ #divastra-decision-mock#divastra-decision-mock#divastra-decision-mock#divastra-decision-mock [data-screen=guides]{
+  & .dv-edition-spread .dv-edition-art{display:flex!important;align-items:center!important;justify-content:center!important;right:12px!important;top:15px!important;overflow:visible!important;min-width:0!important;padding:0!important}
+  & .dv-edition-art .dv-edition-book{position:absolute!important;inset:auto!important;margin:0!important;scale:.54!important;translate:0 0!important}
+  & .dv-edition-copy .dv-actions a{font-size:14px!important}
+  & [data-guide-description]{clear:both}
+ }
+}
+@media(max-width:370px){
+ #divastra-decision-mock#divastra-decision-mock#divastra-decision-mock#divastra-decision-mock [data-screen=guides]{
+  & .dv-edition-art .dv-edition-book{scale:.46!important}
+  & .dv-edition-spread .dv-edition-art{right:2px!important;top:8px!important}
+  & .dv-edition-copy h1{font-size:21px!important}
+  & .dv-edition-copy .dv-actions a{font-size:13px!important}
+ }
+}
+@media(max-width:760px){
+ #divastra-decision-mock#divastra-decision-mock#divastra-decision-mock#divastra-decision-mock [data-screen=guides] .dv-edition-copy {
+ & h1{min-height:58px!important;max-width:calc(100% - 83px)!important;display:flex;align-items:center}
+ & .dv-kicker{font-size:0!important;min-height:30px!important}
+ & .dv-kicker .dv-gilt{font-size:12px!important}
+ }
+}
+@media(min-width:761px){.dv-portrait .mentor-full{display:none}}
 </style></head><body><noscript>Please enable JavaScript to use Divastra.</noscript><style>
 [data-seat-panel]{padding:12px 16px;margin:12px 0;border:1px solid #566aa038;background:#93a1c112;border-radius:18px;min-width:0}
 [data-seat-title]{font-size:14px;cursor:pointer;font-weight:700}
@@ -988,12 +1128,12 @@
 <section class="dv-screen" data-screen="session" hidden>
 <button class="dv-button dv-quiet" data-info-back data-view="counselling">← Counselling</button>
 <div class="dv-private">
-<div><span class="dv-offer-badge dv-premium">1 on 1 · Google Meet</span>
-<h1>Let’s untangle it<br><em>together.</em></h1>
-<p>We’ll talk one-on-one about your interests and your family’s budget. I’ll explain which choices I’d recommend, why, and what you’d give up with each.</p>
-<div class="dv-reserve"><button class="dv-button dv-primary" data-request="session">Book Session →</button><strong>₹5,000</strong></div>
-<small>One session · No time limit</small><small class="session-window">I’ll confirm your meeting time within 24–48 hours of registration.</small></div>
-<div class="dv-portrait"><div class="meet-heading">Google Meet <i aria-hidden="true"></i></div><div data-mentor></div><span class="hand-name">Prabhat Ranjan</span><small>Prabhat Bhaiya</small></div>
+<div><span class="dv-offer-badge dv-premium">Personal counselling</span>
+<h1>One-on-one with <em>Prabhat Bhaiya</em></h1>
+<p>I’ll help you weigh colleges, branches and career paths against your interests and budget. No shortlist needed.</p>
+<div class="dv-reserve"><button class="dv-button dv-primary" data-request="session">Book Session · ₹5,000 →</button></div>
+<small class="session-window">No time limit · Time confirmed in 24–48 hours</small></div>
+<div class="dv-portrait"><div class="meet-heading">Google Meet <i aria-hidden="true"></i></div><div data-mentor></div><span class="hand-name">Prabhat Ranjan</span><small><span class="mentor-full">Prabhat Ranjan · </span>NIT Jamshedpur</small></div>
 </div>
 <section class="mentor-note" aria-label="Meet Prabhat Ranjan">
 <div class="mentor-letter">
@@ -1030,7 +1170,7 @@
 </section>
 <div class="mentor-next" hidden inert><p><strong>What would you ask me?</strong>Your saved questions and colleges are in Profile.</p><button class="dv-button dv-secondary" data-prepare-brief>Preview my brief →</button></div>
 <details class="dv-pop" hidden inert><summary>Explore more student questions</summary><div class="dv-notepaper" aria-live="polite"><q data-case-question></q><p data-case-answer></p></div><button class="dv-button dv-quiet" data-case-next>Another example →</button></details>
-<section class="dv-story pr-guidance"><h2>What we’ll work out together</h2><ol class="dv-walk"><li><strong>Where to start</strong>I’ll get to know your interests, priorities and circumstances. A shortlist is optional.</li><li><strong>Which paths fit you</strong>I’ll explain the trade-offs between courses, colleges and costs, including how each option could affect life on campus and after graduation.</li><li><strong>What to choose next</strong>We’ll work towards a clear order of choices and a plan you understand.</li></ol><p>I’ll confirm your time within 24–48 hours. Your ₹5,000 registration covers one private Google Meet session, with no time limit.</p></section><details class="dv-pop"><summary>What if I don’t have a shortlist yet?</summary><p>That’s exactly where I can help. I’ll narrow down the possibilities with you and explain the reasons behind each recommendation.</p></details>
+<section class="dv-story pr-guidance"><h2>What we’ll work out together</h2><ol class="dv-walk"><li><strong>Where to start</strong>We’ll start with your interests and constraints.</li><li><strong>Which paths fit you</strong>Compare courses, costs, campus life and career paths.</li><li><strong>What to choose next</strong>Leave with a suggested order and a clear next step.</li></ol><p>I’ll confirm your time within 24–48 hours. Your ₹5,000 registration covers one private Google Meet session, with no time limit.</p></section><details class="dv-pop"><summary>What if I don’t have a shortlist yet?</summary><p>That’s exactly where I can help. I’ll narrow down the possibilities with you and explain the reasons behind each recommendation.</p></details>
 <details class="dv-pop"><summary>Would a ₹501 PDF be enough?</summary><p>If you know your route and need the suggested order of college–branch pairs, choose the PDF. A private session gives us time to adapt the decision to your own circumstances.</p><button class="dv-button dv-quiet" data-view="guides">Explore the lists →</button></details>
 <div class="dv-actions"><button class="dv-button dv-primary" data-request="session">Book Session · ₹5,000</button><button class="dv-button dv-quiet" data-view="desk">Review my shortlist</button></div>
 <div class="choice-notes"><details class="dv-pop"><summary>What if our family is weighing cost against branch choice?</summary><p>I’ll help you weigh tuition, living costs and travel against the subjects you’ll study and the careers you’re interested in. You’ll understand the reasons for my recommendation so you can discuss it at home.</p></details><details class="dv-pop"><summary>What can I expect from one session?</summary><p>One registration covers one private Google Meet with no time limit. I’ll help you decide what to prioritise and explain the trade-offs. You and your family make the final decision. Admission depends on the counselling authority.</p></details></div></section>
@@ -1038,8 +1178,8 @@
 <div class="dv-edition-nav"><button type="button" class="dv-button dv-quiet" data-guide-return data-view="home">← Admissions notebook</button><nav class="dv-route-tabs" aria-label="Switch preference list"></nav></div>
 <div class="dv-edition-spread"><div class="dv-edition-art" aria-hidden="true"><div class="dv-edition-book"><small>DIVASTRA</small><strong data-cover-route>JoSAA / CSAB</strong><span>Preference list</span></div></div>
 <div class="dv-edition-copy"><p class="dv-kicker"><span class="dv-gilt">Bestseller</span> Choice-filling PDF</p><h1 id="dv-guides-title">JoSAA / CSAB preference list</h1><p data-guide-description></p>
-<div class="dv-edition-price"><strong>₹501</strong><span>One route · 1-year access</span></div>
-<div class="dv-actions"><a class="dv-button dv-primary" href="https://forms.gle/8VDRv7ZS2hvXwivu6" target="_blank" rel="noopener noreferrer">Register · ₹501 ↗</a><button class="dv-button dv-secondary" type="button" data-pdf-preview aria-controls="dv-reader" aria-expanded="false">View Sample PDF</button></div><p class="route-window">Access within 24–48 hours after payment verification. We’ll confirm by email.</p></div></div>
+<div class="dv-edition-price"><strong>₹501</strong><span>One route · 1 year</span></div>
+<div class="dv-actions"><a class="dv-button dv-primary" href="https://forms.gle/8VDRv7ZS2hvXwivu6" target="_blank" rel="noopener noreferrer">Register ₹501 ↗</a><button class="dv-button dv-secondary" type="button" data-pdf-preview aria-controls="dv-reader" aria-expanded="false">View Sample PDF</button></div><p class="route-window">Email access within 24–48 hours of payment verification.</p></div></div>
 <div class="dv-access"><span>Already have access? View PDF with the Google account you used on the form.</span><a class="dv-button dv-secondary" data-full-pdf target="_blank" rel="noopener noreferrer">View PDF ↗</a></div>
 <figure id="dv-reader" data-pdf-status hidden><div class="dv-reader-head"><figcaption data-page-caption></figcaption><a data-original target="_blank" rel="noopener noreferrer">Open original ↗</a></div><img data-guide-page alt=""></figure>
 
@@ -1068,7 +1208,7 @@
 <button class="dv-button dv-quiet" data-info-back data-view="counselling">← Counselling</button>
 
 <div class="dv-wallet">
-<div><small>DIVASTRA &nbsp; / &nbsp; PARTNER OFFERS</small><h1 id="dv-codes-title">Application fee<br><em>discounts.</em></h1><p>Apply Now copies your code and opens the institute’s site in a new tab. Paste the code at checkout before paying.</p></div>
+<div><small>DIVASTRA &nbsp; / &nbsp; PARTNER OFFERS</small><h1 id="dv-codes-title">Application fee discounts</h1><p>Choose an institute. Apply Now copies the code and opens its website. Paste it before paying.</p></div>
 <div class="dv-pass"><small data-pass-name></small><strong data-pass-saving></strong><span data-pass-detail></span><button data-copy-code="M0088"><code>M0088</code><span>Copy code</span></button></div>
 </div>
 <p data-copy-status role="status"></p>
@@ -3651,9 +3791,9 @@ showExample();
 find("[data-next-example]").onclick=()=>{exampleIndex=(exampleIndex+1)%examples.length;showExample(true);};
 const fileIds = {josaa:"1Vkz70SZqlwRCbTK-6J6JqbIfQ6X4NWnO",comedk:"1BZx0LTqjJzkOuaaYa0sWxjt1BOtWBcRz",uptac:"1YnFGRa6nhZCF6jBsHVvFGW7qs4UxOnjY",jceceb:"1QSlJOPuQYCC6WLcoSJXfoBo72xgn9y6t"};
 const guides = {
-josaa: ["JoSAA / CSAB", "Find nearly every college–branch pair in one ranked PDF. Look up the options you’re torn between and see which comes first."],
-comedk: ["COMEDK", "Compare Karnataka colleges by branch, city and commute. Find nearly every COMEDK college–branch pair in suggested preference order."],
-uptac: ["UPTAC", "Compare branches and campuses across Uttar Pradesh. Look up nearly every UPTAC college–branch pair and build your own order."],
+josaa: ["JoSAA / CSAB", "See the suggested order of nearly every JoSAA and CSAB college–branch combination."],
+comedk: ["COMEDK", "See nearly every COMEDK college and branch in Karnataka ranked in suggested choice-filling order."],
+uptac: ["UPTAC", "Find nearly every UPTAC college and branch in Uttar Pradesh in one ranked list."],
 jceceb: ["JCECEB", "Weigh branch, travel and living costs across Jharkhand. Find nearly every JCECEB college–branch pair in suggested order."]
 };
 const cutoffOptions = payload[9];
@@ -4625,7 +4765,12 @@ function choose(i){
 index=i;applied=false;
 const [name,rate,code,amount,percent,start,programme,where,check,subtitle,note]=deals[i];
 for(const [k,v] of Object.entries({"pass-name":name,"pass-saving":rate,"pass-detail":subtitle,"institute":name,"route-start":start,"programme":programme,"field-location":where,"use-code":code,"confirm":check,"slip-name":name+" · "+(i===2?"Test fee":"Application fee"),"field-code":code,"fineprint":note,"eligibility":i===3?"Past offer · 2025–26 only. Verify before use.":"For the "+(i===2?"entrance test":"application")+" fee only. Tuition is unaffected."}))text(k,v);
-copy.dataset.copyCode=code;copy.querySelector("code").textContent=code;
+const ticket=find(".dv-pass");
+ ticket.querySelector(".pr-apply")?.remove();
+ addApply(ticket,i,true);
+ ticket.dataset.past=String(i===3);
+ if(i===3)ticket.querySelector(".pr-apply").textContent="Verify offer ↗";
+ copy.dataset.copyCode=code;copy.querySelector("code").textContent=code;
 copy.classList.remove("dv-copied");copy.setAttribute("aria-label","Copy "+name+" code "+code);
 find("[data-screen=codes] [data-copy-status]").textContent="";
 fee.value=amount;fee.readOnly=!percent;
@@ -4637,7 +4782,10 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
 }
 deals.forEach(([name,rate,code],i)=>{
 const button=node("button","");button.append(node("b",name),node("span",rate),node("small",code+(i===3?" · 2025–26 only":"")));
-button.onclick=()=>choose(i);const card=node("div","");card.append(button);addApply(card,i);find(".dv-passes").append(card);
+button.onclick=()=>choose(i);
+ button.setAttribute("aria-label",name+" · "+rate+(i===3?" · Past offer":""));
+ button.querySelector("small").textContent=i===3?"Past offer":"";
+ const card=node("div","");card.append(button);find(".dv-passes").append(card);
 });
 fee.oninput=()=>{applied=false;receipt();};
 apply.onclick=()=>{applied=!applied;receipt();};
@@ -7454,6 +7602,55 @@ toolbox.append(extraSummary);workReference.after(toolbox);
 for(const el of profile.querySelectorAll('.daily-matches,.daily-progress,.brief-entry,[data-advice=desk],[data-start-again]'))toolbox.append(el);
 const small=node('small','Recommendations, applications & counselling notes');extraSummary.append(small);
 toolbox.addEventListener('beforematch',()=>toolbox.open=true);
+
+(()=>{
+ const session=find('[data-screen=session]'),guide=find('[data-screen=guides]'),codes=find('[data-screen=codes]');
+ function fold(title,section){
+  const group=node('details','');group.className='service-more';
+  const summary=node('summary',title);group.append(summary);
+  section.before(group);group.append(section);
+  return group;
+ }
+ const personal=session.querySelector('.dv-private');
+ const meet=personal.querySelector('.dv-portrait');
+ const mentor=session.querySelector('.mentor-note');
+ const story=session.querySelector('.pr-guidance');
+ const letter=mentor.querySelector('.mentor-letter');
+ personal.after(story,mentor);
+ const bio=fold('About Prabhat Ranjan',letter);
+ mentor.before(bio);mentor.classList.add('feedback-only');
+ const actions=session.querySelector(':scope > .dv-actions');
+ session.querySelector('.choice-notes').after(actions);
+ const full=guide.querySelector('[data-full-pdf]');
+ const options=guide.querySelector('.dv-edition-copy .dv-actions');
+ const sample=options.querySelector('[data-pdf-preview]');
+ options.append(full);
+ full.textContent='View PDF ↗';
+ full.setAttribute('aria-label','View PDF with your registered Google account');
+ const access=guide.querySelector('.dv-access');
+ access.remove();
+ const price=guide.querySelector('.dv-edition-price');
+ price.querySelector('strong').remove();
+ sample.className='dv-more service-sample';
+ price.after(options);
+ options.after(sample);
+ const delivery=guide.querySelector('.dv-edition-delivery');
+ const info=guide.querySelector('.pr-guidance');
+ for(const el of [info,delivery]){
+  const heading=el.querySelector('h2');
+  fold(heading.textContent,el);heading.hidden=true;
+ }
+ const wallet=codes.querySelector('.dv-wallet'),ticket=wallet.querySelector('.dv-pass');
+ const passes=codes.querySelector('.dv-passes');
+ wallet.after(passes,ticket);
+ ticket.setAttribute('aria-live','polite');
+ const checkout=codes.querySelector('.dv-checkout');
+ const steps=checkout.querySelector('.dv-route-note'),slip=checkout.querySelector('.dv-slip');
+ checkout.before(steps,slip);checkout.remove();
+ fold('Where to enter your code',steps);
+ fold('Preview your application fee',slip);
+ const safety=codes.querySelector('.dv-story');fold('Before you pay',safety);safety.querySelector('h2').hidden=true;
+})();
 
 const landing=document.body.dataset;
 const entry=landing.entry||new URLSearchParams(location.search).get("screen");

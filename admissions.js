@@ -2422,9 +2422,9 @@ showExample();
 find("[data-next-example]").onclick=()=>{exampleIndex=(exampleIndex+1)%examples.length;showExample(true);};
 const fileIds = {josaa:"1Vkz70SZqlwRCbTK-6J6JqbIfQ6X4NWnO",comedk:"1BZx0LTqjJzkOuaaYa0sWxjt1BOtWBcRz",uptac:"1YnFGRa6nhZCF6jBsHVvFGW7qs4UxOnjY",jceceb:"1QSlJOPuQYCC6WLcoSJXfoBo72xgn9y6t"};
 const guides = {
-josaa: ["JoSAA / CSAB", "Find nearly every college–branch pair in one ranked PDF. Look up the options you’re torn between and see which comes first."],
-comedk: ["COMEDK", "Compare Karnataka colleges by branch, city and commute. Find nearly every COMEDK college–branch pair in suggested preference order."],
-uptac: ["UPTAC", "Compare branches and campuses across Uttar Pradesh. Look up nearly every UPTAC college–branch pair and build your own order."],
+josaa: ["JoSAA / CSAB", "See the suggested order of nearly every JoSAA and CSAB college–branch combination."],
+comedk: ["COMEDK", "See nearly every COMEDK college and branch in Karnataka ranked in suggested choice-filling order."],
+uptac: ["UPTAC", "Find nearly every UPTAC college and branch in Uttar Pradesh in one ranked list."],
 jceceb: ["JCECEB", "Weigh branch, travel and living costs across Jharkhand. Find nearly every JCECEB college–branch pair in suggested order."]
 };
 const cutoffOptions = payload[9];
@@ -3396,7 +3396,12 @@ function choose(i){
 index=i;applied=false;
 const [name,rate,code,amount,percent,start,programme,where,check,subtitle,note]=deals[i];
 for(const [k,v] of Object.entries({"pass-name":name,"pass-saving":rate,"pass-detail":subtitle,"institute":name,"route-start":start,"programme":programme,"field-location":where,"use-code":code,"confirm":check,"slip-name":name+" · "+(i===2?"Test fee":"Application fee"),"field-code":code,"fineprint":note,"eligibility":i===3?"Past offer · 2025–26 only. Verify before use.":"For the "+(i===2?"entrance test":"application")+" fee only. Tuition is unaffected."}))text(k,v);
-copy.dataset.copyCode=code;copy.querySelector("code").textContent=code;
+const ticket=find(".dv-pass");
+ ticket.querySelector(".pr-apply")?.remove();
+ addApply(ticket,i,true);
+ ticket.dataset.past=String(i===3);
+ if(i===3)ticket.querySelector(".pr-apply").textContent="Verify offer ↗";
+ copy.dataset.copyCode=code;copy.querySelector("code").textContent=code;
 copy.classList.remove("dv-copied");copy.setAttribute("aria-label","Copy "+name+" code "+code);
 find("[data-screen=codes] [data-copy-status]").textContent="";
 fee.value=amount;fee.readOnly=!percent;
@@ -3408,7 +3413,10 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
 }
 deals.forEach(([name,rate,code],i)=>{
 const button=node("button","");button.append(node("b",name),node("span",rate),node("small",code+(i===3?" · 2025–26 only":"")));
-button.onclick=()=>choose(i);const card=node("div","");card.append(button);addApply(card,i);find(".dv-passes").append(card);
+button.onclick=()=>choose(i);
+ button.setAttribute("aria-label",name+" · "+rate+(i===3?" · Past offer":""));
+ button.querySelector("small").textContent=i===3?"Past offer":"";
+ const card=node("div","");card.append(button);find(".dv-passes").append(card);
 });
 fee.oninput=()=>{applied=false;receipt();};
 apply.onclick=()=>{applied=!applied;receipt();};
@@ -6225,6 +6233,55 @@ toolbox.append(extraSummary);workReference.after(toolbox);
 for(const el of profile.querySelectorAll('.daily-matches,.daily-progress,.brief-entry,[data-advice=desk],[data-start-again]'))toolbox.append(el);
 const small=node('small','Recommendations, applications & counselling notes');extraSummary.append(small);
 toolbox.addEventListener('beforematch',()=>toolbox.open=true);
+
+(()=>{
+ const session=find('[data-screen=session]'),guide=find('[data-screen=guides]'),codes=find('[data-screen=codes]');
+ function fold(title,section){
+  const group=node('details','');group.className='service-more';
+  const summary=node('summary',title);group.append(summary);
+  section.before(group);group.append(section);
+  return group;
+ }
+ const personal=session.querySelector('.dv-private');
+ const meet=personal.querySelector('.dv-portrait');
+ const mentor=session.querySelector('.mentor-note');
+ const story=session.querySelector('.pr-guidance');
+ const letter=mentor.querySelector('.mentor-letter');
+ personal.after(story,mentor);
+ const bio=fold('About Prabhat Ranjan',letter);
+ mentor.before(bio);mentor.classList.add('feedback-only');
+ const actions=session.querySelector(':scope > .dv-actions');
+ session.querySelector('.choice-notes').after(actions);
+ const full=guide.querySelector('[data-full-pdf]');
+ const options=guide.querySelector('.dv-edition-copy .dv-actions');
+ const sample=options.querySelector('[data-pdf-preview]');
+ options.append(full);
+ full.textContent='View PDF ↗';
+ full.setAttribute('aria-label','View PDF with your registered Google account');
+ const access=guide.querySelector('.dv-access');
+ access.remove();
+ const price=guide.querySelector('.dv-edition-price');
+ price.querySelector('strong').remove();
+ sample.className='dv-more service-sample';
+ price.after(options);
+ options.after(sample);
+ const delivery=guide.querySelector('.dv-edition-delivery');
+ const info=guide.querySelector('.pr-guidance');
+ for(const el of [info,delivery]){
+  const heading=el.querySelector('h2');
+  fold(heading.textContent,el);heading.hidden=true;
+ }
+ const wallet=codes.querySelector('.dv-wallet'),ticket=wallet.querySelector('.dv-pass');
+ const passes=codes.querySelector('.dv-passes');
+ wallet.after(passes,ticket);
+ ticket.setAttribute('aria-live','polite');
+ const checkout=codes.querySelector('.dv-checkout');
+ const steps=checkout.querySelector('.dv-route-note'),slip=checkout.querySelector('.dv-slip');
+ checkout.before(steps,slip);checkout.remove();
+ fold('Where to enter your code',steps);
+ fold('Preview your application fee',slip);
+ const safety=codes.querySelector('.dv-story');fold('Before you pay',safety);safety.querySelector('h2').hidden=true;
+})();
 
 const landing=document.body.dataset;
 const entry=landing.entry||new URLSearchParams(location.search).get("screen");
