@@ -5880,7 +5880,7 @@ function setupUniversal(){
  const pools=Object.values(groups).flat().filter(r=>r.cat==="OPEN");
  const normalize=x=>x.toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
  function paint(){
- clearTimeout(timer);timer=null;body.replaceChildren();dlg.scrollTop=0;
+ clearTimeout(timer);timer=null;body.replaceChildren();body.scrollTop=0;clear.hidden=!box.value;
  const query=box.value.trim(),terms=normalize(query).split(/ +/),blocks=new Map();
  function entry(group,title,detail,run,tags="",force=false){
   const hay=normalize([title,detail,tags].join(" "));
@@ -5888,14 +5888,19 @@ function setupUniversal(){
   if(!blocks.has(group))blocks.set(group,[]);
   blocks.get(group).push({title,detail,run});
  }
- const nav=(title,v,tags="")=>entry("Tools & services",title,"",()=>go(v),tags);
+ const nav=(title,v,tags="")=>entry(["home","counselling","desk","tools"].includes(v)?"Website sections":"Tools & services",title,"",()=>go(v),tags);
  if(!query){
  for(const text of recent)entry("Recent searches",text,"",()=>{box.value=text;paint();box.focus()});
  if(recent.length)entry("Recent searches","Clear history","",()=>{save([]);paint();box.focus()});
  entry("Quick picks","Find colleges","Search by rank or name",()=>go("find"));
+ entry("Quick picks","Compare colleges","Weigh your shortlist side by side",()=>go("compare"));
  entry("Quick picks","My Counselling Brief","Review your questions and shortlist",()=>{go("desk");find("[data-brief]").click()});
  for(const task of state.tasks.filter(t=>!t.done&&t.date>=dateKey(new Date())).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,2))entry("Coming up",task.title,dayLabel(task.date)+" · "+course(task.college),()=>openPlannerTask(task));
  for(const id of state.saved.slice(0,3))entry("Shortlist",course(id),state.books[id]?.status||"Considering",()=>{state.profile=id;go("profile")});
+ entry("Website sections","Counselling","",()=>go("counselling"));
+ entry("Website sections","Free tools","",()=>go("tools"));
+ entry("Website sections","Profile","",()=>go("desk"));
+ entry("Website sections","Home","",()=>go("home"));
  }else{
  for(const id of state.saved){
  const b=state.books[id]||{},name=course(id),tags=aliases(cutoffOptions[id][0]);
@@ -5911,7 +5916,7 @@ function setupUniversal(){
  for(const [id,g] of Object.entries(guides))entry("Preference lists",g[0]+" PDF","₹501 · Preference list",()=>{state.guide=id;find("[data-guide-return]").dataset.view="counselling";find("[data-guide-return]").textContent="← Counselling";go("guides")},"register guides");
  for(const button of all("[data-screen=tools] .shop-tool"))if(!["compare","desk"].includes(button.dataset.view)&&button.querySelector("strong"))entry("Tools & services",button.querySelector("strong").textContent,button.querySelector(".shop-copy>span")?.textContent||"",()=>button.click(),button.dataset.keywords);
  entry("Profile","My Counselling Brief","Preview and download",()=>{go("desk");find("[data-brief]").click()},"questions session");
- entry("Profile","Application progress board","Track admissions",()=>{go("desk");const board=find(".daily-progress");board.hidden=false;board.open=true;requestAnimationFrame(()=>board.scrollIntoView({block:"center"}))});
+ entry("Profile","Application progress board","Track admissions",()=>{go("desk");const board=find(".daily-progress");board.closest(".work-more").open=true;board.hidden=false;board.open=true;requestAnimationFrame(()=>board.scrollIntoView({block:"center"}))});
  if(query.length>=2){
  const seen=new Set();
  for(const r of shortlist(query,"main","OPEN","",0,0,true,false,pools)){
@@ -5921,14 +5926,31 @@ function setupUniversal(){
  }
  }
  }
- if(!blocks.size)body.append(node("p","No results. Try a shorter name, a branch or a tool."));
+ const size=Array.from(blocks.values()).reduce((n,rows)=>n+rows.length,0);
+ live.textContent=query?size+' results':'Search suggestions';
+ if(!blocks.size){
+  const empty=node('div','');empty.className='us-empty';
+  empty.append(node('strong','No matches yet'),node('p','Try a shorter college name, a branch or a tool.'));
+  const reset=node('button','Show quick picks');reset.onclick=()=>clear.click();empty.append(reset);body.append(empty);
+ }
  for(const [group,rows] of blocks){
- const wrap=node("section","");body.append(wrap);wrap.append(node("h3",group));
+ const wrap=node("section","");body.append(wrap);const [icon,color]=shades[group]||['search','#536da2'];
+ wrap.style.setProperty('--us-color',color);if(group==='Website sections'&&!query)wrap.className='us-links';
+ const heading=node('h3',''),pic=node('i','');pic.dataset.lucide=icon;pic.setAttribute('aria-hidden','true');
+ heading.append(pic,node('span',group));
+ if(query)heading.append(node('small',String(rows.length)));
+ wrap.append(heading);
  let i=0;
  function batch(){
  const stop=group==="Recent searches"?rows.length:Math.min(rows.length,i+5);
  for(;i<stop;i++){
- const row=rows[i],b=node("button",row.title);b.className="cursor-interaction";
+ const row=rows[i],b=node('button','');b.className="cursor-interaction";
+ const name=node('span','');name.className='us-label';
+ const idx=query?row.title.toLowerCase().indexOf(query.toLowerCase()):-1;
+ if(idx!==-1)name.append(row.title.slice(0,idx),node('mark',row.title.slice(idx,idx+query.length)),row.title.slice(idx+query.length));
+ else name.textContent=row.title;
+ b.append(name);
+ if(group==='Recent searches'&&row.title==='Clear history')b.classList.add('us-subtle');
  if(row.detail)b.append(node("small",row.detail));
  b.onclick=()=>{
  if(group!=="Recent searches"){
@@ -5938,20 +5960,89 @@ function setupUniversal(){
  row.run();
  };wrap.append(b);
  }
- if(i<rows.length){const more=node("button","Show more · "+(rows.length-i));more.onclick=()=>{more.remove();batch()};wrap.append(more);}
+ if(i<rows.length){const more=node("button","Show more · "+(rows.length-i));more.className="us-subtle";more.onclick=()=>{const last=more.previousElementSibling;more.remove();batch();last.nextElementSibling?.focus({preventScroll:true})};wrap.append(more);}
  }
  batch();
  }
+ globalThis.lucide?.createIcons({root:dlg,attrs:{width:18,height:18}});
  }
- trigger.onclick=()=>{box.value="";paint();dlg.showModal();box.focus()};
- find("[data-us-close]").onclick=()=>dlg.close();
- box.oninput=()=>{clearTimeout(timer);body.replaceChildren();timer=setTimeout(paint,120)};
+ const bar=dlg.querySelector('.us-bar'),dismiss=find('[data-us-close]');
+ const clear=node('button','×');clear.type='button';clear.className='us-clear';clear.setAttribute('aria-label','Clear search');clear.hidden=true;
+ const glass=node('i','');glass.dataset.lucide='search';glass.setAttribute('aria-hidden','true');
+ bar.prepend(glass);box.after(clear);box.placeholder='Search colleges, tools, notes…';box.enterKeyHint='search';
+ dismiss.textContent='Cancel';dismiss.setAttribute('aria-label','Close search');
+ const live=node('div','');live.className='us-status';live.setAttribute('role','status');dlg.append(live);
+ trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-expanded','false');
+ const shades={
+  'Recent searches':['history','#747590'],
+  'Quick picks':['star','#9e610b'],
+  'Coming up':['calendar-days','#c15538'],
+  'Deadlines':['calendar-days','#c15538'],
+  'Shortlist':['bookmark','#167f6f'],
+  'Saved colleges':['bookmark-check','#167f6f'],
+  'College directory':['graduation-cap','#3467bf'],
+  'Tools & services':['grid-2x2','#7751af'],
+  'Website sections':['compass','#5261ab'],
+  'Preference lists':['book-open','#9b4a89'],
+  'Profile':['circle-user-round','#167b8b'],
+  'Contacts':['notebook-tabs','#337989'],
+  'Saved links':['arrow-up-right','#3c6ca4'],
+  'Notes & questions':['notebook-pen','#986032'],
+  'Saved comparisons':['columns-3','#6b56af']
+ };
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ let closeTimer;
+ const viewport=window.visualViewport;
+ let anchor;
+ function place(){
+  box.placeholder=innerWidth<380?'Search Divastra…':'Search colleges, tools, notes…';
+  const r=trigger.getBoundingClientRect(),pad=innerWidth<600?10:18;
+  if(!anchor||anchor.width!==innerWidth)anchor={width:innerWidth,right:Math.max(pad,document.documentElement.clientWidth-r.right),top:Math.max(6,r.top),available:document.documentElement.clientWidth};
+  const {right,top}=anchor;
+  const bottom=viewport?viewport.height+viewport.offsetTop:innerHeight;
+  const w=Math.min(660,anchor.available-right-pad);
+  const set=(key,val)=>dlg.style.setProperty('--us-'+key,Math.round(val)+'px');
+  set('right',right);set('top',top);set('w',w);set('origin',Math.max(0,w-r.width));
+  set('h',Math.min(560,Math.max(100,bottom-top-pad-8)));
+  set('bar',Math.max(48,r.height));
+ }
+ function finish(){
+  clearTimeout(closeTimer);clearTimeout(timer);timer=null;
+  dlg.classList.remove('us-leaving');trigger.setAttribute('aria-expanded','false');
+  document.documentElement.classList.remove('us-locked');
+  viewport?.removeEventListener('resize',place);window.removeEventListener('resize',place);
+ }
+ function hide(){
+  if(!dlg.open||dlg.classList.contains('us-leaving'))return;
+  if(reduce.matches){dlg.close();return}
+  dlg.classList.add('us-leaving');
+  closeTimer=setTimeout(()=>{if(dlg.open)dlg.close()},210);
+ }
+ trigger.onclick=()=>{
+  if(dlg.open)return;
+  finish();anchor=null;box.value='';clear.hidden=true;paint();place();
+  trigger.setAttribute('aria-expanded','true');
+  document.documentElement.classList.add('us-locked');
+  dlg.showModal();box.focus({preventScroll:true});
+  viewport?.addEventListener('resize',place);window.addEventListener('resize',place);
+ };
+ dlg.addEventListener('close',()=>{if(!dlg.open)finish()});
+ dlg.addEventListener('cancel',e=>{e.preventDefault();hide()});
+ dismiss.onclick=hide;
+ dlg.addEventListener('click',e=>{
+  if(e.target!==dlg)return;
+  const r=dlg.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)hide();
+ });
+ clear.onclick=()=>{box.value='';paint();box.focus({preventScroll:true})};
+ box.oninput=()=>{clear.hidden=!box.value;clearTimeout(timer);timer=setTimeout(paint,90)};
+
  dlg.onkeydown=e=>{
- if(!["ArrowDown","ArrowUp","Enter"].includes(e.key))return;
+ if(e.isComposing||!["ArrowDown","ArrowUp","Enter"].includes(e.key))return;
  if(e.target===box&&timer){paint();timer=null;}
  const buttons=Array.from(body.querySelectorAll("button")),idx=buttons.indexOf(e.target);
  if(e.key==="Enter"){if(e.target===box){e.preventDefault();if(box.value.trim())buttons[0]?.click()}return;}
- e.preventDefault();(buttons[idx+(e.key==="ArrowDown"?1:-1)]||box).focus();
+ e.preventDefault();(buttons[e.target===box&&e.key==="ArrowUp"?buttons.length-1:idx+(e.key==="ArrowDown"?1:-1)]||box).focus();
  };
  document.addEventListener("keydown",e=>{if(root.isConnected&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"&&!document.querySelector("dialog[open]")){e.preventDefault();trigger.click()}});
 }
