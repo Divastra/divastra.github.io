@@ -4021,7 +4021,7 @@ window.addEventListener("resize",()=>reset());
 return ()=>reset();
 })();
 function go(view,tab=null,swiped=false,returning=null) {
- const from=state.view;if(view!==from&&document.body.dataset.entry){preview=null;document.querySelectorAll(".entry-only").forEach(el=>el.remove());delete document.body.dataset.entry;history.replaceState(null,"","./");document.title="Divastra | College counselling with Prabhat Ranjan";document.querySelector("link[rel=canonical]").href=location.href}if(view!==from){atmosphere.route(swiped);advanced?.turn()}
+ const from=state.view;if(view!==from&&document.body.dataset.entry){preview=null;share.hidden=true;feedback.replaceChildren();queryBox.value="";document.querySelectorAll(".entry-only").forEach(el=>el.remove());delete document.body.dataset.entry;history.replaceState(null,"","./");document.title="Divastra | College counselling with Prabhat Ranjan";document.querySelector("link[rel=canonical]").href=location.href}if(view!==from){atmosphere.route(swiped);advanced?.turn()}
  if(!returning&&view!==from){
  if(tab||swiped||!backControl(view))visits.length=0;
  else if(pageLabels[from]){
@@ -5816,7 +5816,7 @@ scenario.append(node("p","Set "+change.factor.name+" importance from "+change.fa
 }
 function buildFit(){
 if(state.view!=="compare")return;
-const options=preview?[...new Set([...JSON.parse(landing.pair).map(i=>pairIds.get(namesDB[i]+"|Computer Science and Engineering")),...state.saved])]:state.saved;const ready=selectedIds().length>=2;
+const options=preview?[...new Set([...initialPair,...state.saved])]:state.saved;const ready=selectedIds().length>=2;
 find("[data-pick-count]").textContent="· "+selectedIds().length+" selected";find("[data-pick-count]").closest("details").hidden=!options.length;find("[data-screen=compare] .dv-actions [data-view=find]").textContent=options.length?"Find another college":"Find colleges";
 const list=find("[data-pick-list]");list.replaceChildren();
 for(const id of options){
@@ -5968,10 +5968,100 @@ try {restore(JSON.parse(localStorage.getItem("divastra-desk-preview-v1")));} cat
 const landing=document.body.dataset;
 const entry=landing.entry||new URLSearchParams(location.search).get("screen");
 if(entry==="guides")state.guide="josaa";
-if(landing.pair){
- const ids=JSON.parse(landing.pair).map(i=>pairIds.get(namesDB[i]+"|Computer Science and Engineering"));
- if(ids.every(Boolean))preview=ids;
+const comparisonForm=find('[data-vs]');
+const queryBox=comparisonForm.querySelector('input'),feedback=comparisonForm.querySelector('output'),share=comparisonForm.querySelector('[data-copy-vs]');
+let initialPair=[],indexByName;
+function normal(text){
+ return text.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/\btrichy\b/g,'tiruchirappalli').replace(/\b(iiit|iit|nit)(?=[a-z]{3})/g,'$1 ');
 }
+function institutes(){
+ if(indexByName)return indexByName;
+ indexByName=new Map();
+ cutoffOptions.forEach(([name,branch],id)=>{
+  if(!name||!branch)return;
+  if(!indexByName.has(name)){
+   const words=normal(name).split(' '),kind=kindOf(name).toLowerCase();
+   const short=words.filter(w=>!['in','of','and','for','the'].includes(w)).map(w=>w[0]).join('');
+   const keys=[normal(name),normal(compactInstitute(name)),short];
+   if(kind!=='other')keys.push(kind+' '+words.at(-1));
+   if(/surathkal/i.test(name))keys.push('nitk');
+   if(/delhi technological university/i.test(name))keys.push('dtu');
+   if(/netaji subhas university/i.test(name))keys.push('nsut','nsit');
+   if(/motilal nehru/i.test(name))keys.push('mnnit','mnnit allahabad','nit allahabad');
+   if(/malaviya national/i.test(name))keys.push('mnit jaipur');
+   if(/visvesvaraya national/i.test(name))keys.push('vnit nagpur');
+   if(/maulana azad national/i.test(name))keys.push('manit bhopal');
+   indexByName.set(name,{name,keys,choices:new Map()});
+  }
+  const choices=indexByName.get(name).choices;
+  if(!choices.has(normal(branch)))choices.set(normal(branch),String(id));
+ });
+ return indexByName;
+}
+const branchKeys={cse:'computer science and engineering',ece:'electronics and communication engineering',ee:'electrical engineering',me:'mechanical engineering',it:'information technology',civil:'civil engineering',mechanical:'mechanical engineering',electrical:'electrical engineering'};
+function resolveSide(raw){
+ let key=normal(raw),branch='';
+ const db=institutes();
+ if(!db.has(raw)){
+  for(const suffix of [...Object.values(branchKeys),...Object.keys(branchKeys)]){
+   if(key.endsWith(' '+suffix)){branch=branchKeys[suffix]||suffix;key=key.slice(0,-suffix.length).trim();break}
+  }
+ }
+ const matches=db.has(raw)?[db.get(raw)]:[...db.values()].filter(item=>item.keys.includes(key));
+ if(matches.length!==1){
+  const list=matches.length?matches:[...db.values()].filter(item=>item.keys.some(k=>key.split(' ').every(w=>k.includes(w))));
+  return {branch,error:list.length?'Choose the exact college for “'+raw+'”.':'No match for “'+raw+'”. Try its full name or check Find Colleges.',list};
+ }
+ const item=matches[0];
+ if(branch&&!item.choices.has(branch))return {error:'No exact '+branch+' listing for '+item.name+'. Try the college name alone.'};
+ return {...item,branch};
+}
+function loadComparison(query){
+ queryBox.value=query;
+ feedback.replaceChildren();share.hidden=true;
+ const delimiter=/\s+(?:vs\.?|versus|v\.?)\s+/i;
+ const parts=query.split(delimiter.test(query)?delimiter:/\s+and\s+/i).map(x=>x.trim());
+ if(parts.length!==2||parts.some(x=>!x)||query.length>500){feedback.textContent='Enter two names separated by “vs”.';return}
+ const sides=parts.map(resolveSide);
+ for(const [i,item] of sides.entries())if(item.error){
+  feedback.textContent=item.error;
+  for(const option of (item.list||[]).slice(0,5)){
+   const pick=node('button',option.name);pick.type='button';pick.className='dv-button dv-secondary';
+   pick.onclick=()=>{parts[i]=option.name+(item.branch?" "+item.branch:"");queryBox.value=parts.join(" vs ");comparisonForm.requestSubmit()};feedback.append(pick)
+  }
+  return;
+ }
+ const [a,b]=sides;
+ const common=[branchKeys.cse,branchKeys.ece,branchKeys.ee,branchKeys.me,...a.choices.keys()].find(c=>a.choices.has(c)&&b.choices.has(c));
+ const ids=sides.map((item,i)=>item.choices.get(item.branch||(item.choices.has(sides[1-i].branch)?sides[1-i].branch:common))||item.choices.values().next().value);
+ if(ids[0]===ids[1]){feedback.textContent='Choose two different colleges or branches.';return}
+ initialPair=ids;preview=[...ids];
+ landing.title=parts.join(' vs ');
+ feedback.textContent=ids.map(id=>course(id)).join('  •  ');
+ share.hidden=false;
+ if(state.view==='compare')render();
+}
+queryBox.oninput=()=>{share.hidden=true};
+comparisonForm.onsubmit=e=>{
+ e.preventDefault();
+ loadComparison(queryBox.value.trim());
+ if(!share.hidden){
+  const url=new URL('compare-colleges.html',location.href);url.searchParams.set('q',landing.title);
+  history.replaceState(null,'',url);landing.entry='compare';
+  document.title=landing.title+' | Divastra';
+ }
+};
+share.onclick=async()=>{
+ try{await navigator.clipboard.writeText(location.href);share.textContent='Copied ✓';setTimeout(()=>share.textContent='Copy link',1600)}
+ catch{feedback.textContent=location.href}
+};
+if(entry==='compare'){
+ const params=new URLSearchParams(location.search);
+ let q=params.get('q')||params.get('compare');
+ if(!q&&params.get('a')&&params.get('b'))q=params.get('a')+' vs '+params.get('b');
+ if(q){loadComparison(q);if(!share.hidden)document.title=landing.title+' | Divastra'}
+}
+
 const linked=!!landing.entry||["find","counselling"].includes(entry);
 state.view=linked?entry:"home";
 if(linked){
@@ -5985,7 +6075,7 @@ applyLook();
 if(linked){
  const dest=entry==="counselling"?({"#pdfs":".dv-service-index","#coupons":".dv-partners","#session":".dv-service-hero"})[location.hash]:null;
  if(dest)requestAnimationFrame(()=>find(dest)?.scrollIntoView({block:"start",behavior:"instant"}));
- history.replaceState(null,"",location.pathname);
+ if(entry!=="compare")history.replaceState(null,"",location.pathname);
 }
 function welcomeNotebook(){
  const key="divastra-welcome-2026-v1",quiet=matchMedia("(prefers-reduced-motion: reduce)");

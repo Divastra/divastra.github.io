@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#fcfaf5">
 <link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="manifest" href="./manifest.webmanifest">
 <style>html{background:#fcfaf5}body{margin:0}button,summary,select{cursor:pointer}button:disabled{cursor:default}</style>
-<style>#divastra-decision-mock .search-links{display:flex;flex-wrap:wrap;gap:8px;margin:20px auto;justify-content:center}#divastra-decision-mock .search-links a{font:inherit;font-size:14px;color:inherit;padding:9px 13px;border:1px solid var(--dv-line);border-radius:14px;transition:background .22s}#divastra-decision-mock .search-links a:hover{background:#8998c426}.search-note{font-size:15px;line-height:1.6;margin:14px auto;max-width:960px}.pair-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:12px;margin:12px 0}.pair-grid>div{padding:16px;border-radius:16px;background:#8998c414}.search-note summary{cursor:pointer}</style></head><body data-entry="session" data-mode="" data-title="One-on-one engineering guidance with Prabhat Ranjan" ><noscript>Please enable JavaScript to use Divastra.</noscript><style>
+<style>#divastra-decision-mock .search-links{display:flex;flex-wrap:wrap;gap:8px;margin:20px auto;justify-content:center}#divastra-decision-mock .search-links a{font:inherit;font-size:14px;color:inherit;padding:9px 13px;border:1px solid var(--dv-line);border-radius:14px;transition:background .22s}#divastra-decision-mock .search-links a:hover{background:#8998c426}.search-note{font-size:15px;line-height:1.6;margin:14px auto;max-width:960px}.pair-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:12px;margin:12px 0}.pair-grid>div{padding:16px;border-radius:16px;background:#8998c414}.search-note summary{cursor:pointer}</style></head><body data-entry="session" data-mode="" data-title="One-on-one engineering guidance with Prabhat Ranjan"><noscript>Please enable JavaScript to use Divastra.</noscript><style>
 [data-seat-panel]{padding:12px 16px;margin:12px 0;border:1px solid #566aa038;background:#93a1c112;border-radius:18px;min-width:0}
 [data-seat-title]{font-size:14px;cursor:pointer;font-weight:700}
 [data-seat-list]{display:grid;gap:6px;margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
@@ -395,7 +395,16 @@
 
 <section class="dv-screen" data-screen="compare" aria-labelledby="dv-compare-title" hidden>
 <button type="button" class="dv-button dv-quiet" data-view="desk">← Profile</button>
-<h1 id="dv-compare-title">Compare college choices</h1>
+<h1 id="dv-compare-title">Compare college choices</h1><form data-vs class="search-note">
+<label for="vs-query"><strong>Compare by name</strong></label>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0">
+<input id="vs-query" type="search" required maxlength="500" autocomplete="off" placeholder="NIT Trichy CSE vs NIT Warangal ECE" style="flex:1 1 265px;min-width:0;width:100%;color:inherit;border:1px solid var(--dv-line);background:transparent;padding:12px;border-radius:14px;font:inherit;font-size:16px">
+<button class="dv-button" type="submit">Compare</button>
+<button class="dv-button dv-secondary" type="button" data-copy-vs hidden>Copy link</button>
+</div>
+<output style="display:grid;gap:6px;overflow-wrap:anywhere" aria-live="polite">Type or paste two names with “vs” between them. Without a branch, we try CSE first, then another shared branch or the first available option at each college.</output>
+</form>
+
 <p class="dv-lead">Set how much each priority matters. Then rate how well each college meets it, from 0 to 10.</p>
 <p class="ds-help" data-st-compare hidden></p><div class="dv-compare-grid" hidden></div>
 <details class="dv-pop"><summary>Choose colleges <span data-pick-count></span></summary><div data-pick-list></div></details><form data-save-set class="ds-buttons"><input aria-label="Comparison name" maxlength="50" placeholder="Name this comparison" required><button class="dv-button dv-secondary">Save comparison</button><small role="status"></small></form>
@@ -698,4 +707,4 @@
 }
 </style>
 
-<script src="admissions.js?v=352fceacb9a4"></script></body></html>
+<script src="admissions.js?v=28a5d2bd5b15"></script></body></html>
