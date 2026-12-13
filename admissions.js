@@ -4018,13 +4018,94 @@ for(const [id,label] of Object.entries({none:"Still",sprinkles:"Sprinkles",snow:
 
 
 const tabOffsets=new Map();
-const visits=[],pageLabels={home:"Home",desk:"Profile",find:"Find colleges",tools:"Free tools",counselling:"Counselling",plan:"Application planner",profile:"College notebook",compare:"Comparison",guides:"Preference lists",session:"One-on-one counselling",codes:"Discounts",utility:"Tool"};
+const pageLabels={home:"Home",desk:"Profile",find:"Find colleges",tools:"Free tools",counselling:"Counselling",plan:"Application planner",profile:"College notebook",compare:"Comparison",guides:"Preference lists",session:"One-on-one counselling",codes:"Discounts",utility:"Tool"};
 const backControl=v=>v==="guides"?find("[data-guide-return]"):find('[data-screen="'+v+'"] > button.dv-quiet:first-child');
-function updateBack(view){
- const button=backControl(view),prev=visits.at(-1);
- if(!button||!prev||prev.to!==view)return;
- button.dataset.view=prev.from;button.textContent="← "+pageLabels[prev.from];
+const trailKey='divastraRouteV1';
+const currentVisit=()=>history.state?.[trailKey];
+let traversing=false;
+function routeData(view){
+ const data={view};
+ if(view==='guides')data.guide=state.guide;
+ if(view==='utility')data.mini=state.mini;
+ if(view==='profile')data.profile=state.profile;
+ if(view==='plan'){data.day=selectedDay;data.mode=state.planMode}
+ if(view==='find')for(const key of ['findMode','route','exam','cat','quota','kind','area','search','query','results','branchFilter','feeCap','band','limit'])data[key]=state[key];
+ if(view==='compare'&&preview)data.pair=landing.title;
+ return data;
 }
+function rememberVisit(refresh=false){
+ const visit=currentVisit();
+ if(traversing||!visit||visit.view!==state.view)return;
+ const data=refresh?{...visit,...routeData(state.view)}:{...visit};
+ data.offset=Math.max(0,scrollY-rootStart());
+ data.title=document.title;
+ if(state.view==='find')data.input=find('[name=score]').value;
+ const active=find('.dv-screen:not([hidden])');
+ if(active)data.folds=[...active.querySelectorAll('details')].map(d=>d.open);
+ try{history.replaceState({[trailKey]:data},'')}catch{}
+}
+function startVisit(view,from,url){
+ history.pushState({[trailKey]:{...routeData(view),from,offset:0}},'',url);
+}
+function updateBack(view){
+ const button=backControl(view),prev=currentVisit()?.from;
+ if(!button)return;
+ if(!button.dataset.fallbackView)button.dataset.fallbackView=button.dataset.view;
+ const dest=prev||button.dataset.fallbackView;
+ button.dataset.view=dest;
+ button.textContent='← '+(pageLabels[dest]||'Home');
+}
+function setupTrail(){
+ if('scrollRestoration' in history)history.scrollRestoration='manual';
+ history.replaceState({[trailKey]:{...routeData(state.view),offset:scrollY,title:document.title}},'');
+ rememberVisit(true);
+ window.addEventListener('popstate',event=>{
+  const visit=event.state?.[trailKey];
+  if(!visit||!screens.has(visit.view))return;
+  traversing=true;
+  try{
+   for(const d of root.querySelectorAll('dialog[open]'))d.close();
+   let view=visit.view;
+   if(view==='guides'&&Object.hasOwn(guides,visit.guide)){state.guide=visit.guide;find('[data-pdf-status]').hidden=true}
+   if(view==='utility'&&find('[data-mini="'+visit.mini+'"]'))state.mini=visit.mini;
+   if(view==='profile'){if(state.saved.includes(visit.profile))state.profile=visit.profile;else view='desk'}
+   if(view==='plan'&&visit.day){selectedDay=visit.day;displayedMonth=localDay(selectedDay);state.planMode=visit.mode}
+   if(view==='find'){
+    for(const key of Object.keys(routeData('find')))if(key!=='view'&&key in visit)state[key]=visit[key];
+    find('[name=score]').value=visit.input??state.query??'';
+   }
+   if(view==='compare'&&visit.pair){landing.entry='compare';loadComparison(visit.pair)}
+   else if(view==='compare'&&preview){preview=null;share.hidden=true;notes.replaceChildren();queryBox.value=''}
+   document.title=visit.title||'Divastra | College counselling with Prabhat Ranjan';
+   document.querySelector('link[rel=canonical]').href=location.href.split('#')[0];
+   go(view,null,false,{offset:visit.offset||0,browser:true});
+   const active=find('.dv-screen:not([hidden])');
+   if(visit.folds&&view===visit.view){
+    const folds=[...active.querySelectorAll('details')];
+    if(folds.length===visit.folds.length)folds.forEach((d,i)=>d.open=visit.folds[i]);
+   }
+   const restore=()=>{if(state.view===view)scrollTo({top:rootStart()+(visit.offset||0),behavior:'instant'})};
+   restore();requestAnimationFrame(restore);
+  }finally{traversing=false}
+ });
+ root.addEventListener('click',event=>{
+  const link=event.target.closest('a[href^="#"]');
+  if(!link||event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey)return;
+  const target=document.getElementById(link.hash.slice(1));
+  if(!target||!target.closest('.dv-screen:not([hidden])'))return;
+  event.preventDefault();rememberVisit(true);
+  if(location.hash!==link.hash)startVisit(state.view,currentVisit()?.from,link.href);
+  target.scrollIntoView({block:'start'});
+ });
+ const allowZoom='input,textarea,select,[contenteditable=true],.dv-demo-page,.dv-expanded-reader,[data-pdf-status],.dv-zoom-window';
+ function limitGesture(event){
+  if(!event.cancelable||event.target.closest(allowZoom))return;
+  if(event.type==='gesturestart'||event.touches?.length>1)event.preventDefault();
+ }
+ root.addEventListener('touchstart',limitGesture,{passive:false});
+ root.addEventListener('gesturestart',limitGesture,{passive:false});
+}
+
 let saveReading;
 const rootStart=()=>scrollY+root.getBoundingClientRect().top;
 const revealDock=(function dock(){
@@ -4203,14 +4284,11 @@ window.addEventListener("resize",()=>reset());
 return ()=>reset();
 })();
 function go(view,tab=null,swiped=false,returning=null) {
- const from=state.view;if(view!==from&&document.body.dataset.entry){preview=null;notes.querySelectorAll("[data-programmes],.pair-rule").forEach(el=>el.remove());share.hidden=true;feedback.replaceChildren();queryBox.value="";document.querySelectorAll(".entry-only").forEach(el=>el.remove());delete document.body.dataset.entry;history.replaceState(null,"","./");document.title="Divastra | College counselling with Prabhat Ranjan";document.querySelector("link[rel=canonical]").href=location.href}if(view!==from){atmosphere.route(swiped);advanced?.turn()}
- if(!returning&&view!==from){
- if(tab||swiped||!backControl(view))visits.length=0;
- else if(pageLabels[from]){
- const offset=Math.max(0,scrollY-rootStart());
- visits.push({from,to:view,offset});if(visits.length>12)visits.shift();
- }
- }
+ const from=state.view;
+ if(!screens.has(view))return;
+ if(view!==from&&!traversing){rememberVisit();startVisit(view,from,'./')}
+ if(view!==from&&document.body.dataset.entry&&!(traversing&&view==='compare')){preview=null;notes.querySelectorAll("[data-programmes],.pair-rule").forEach(el=>el.remove());share.hidden=true;feedback.replaceChildren();queryBox.value="";document.querySelectorAll(".entry-only").forEach(el=>el.remove());delete document.body.dataset.entry;if(!traversing)document.title="Divastra | College counselling with Prabhat Ranjan";document.querySelector("link[rel=canonical]").href=location.href}if(view!==from){atmosphere.route(swiped);advanced?.turn()}
+
 stopSwipe();
 revealDock();
 undoPriority=null;
@@ -4298,15 +4376,12 @@ find("[data-pdf-status]").hidden = true;
 return go("guides");
 }
 if(button.dataset.view){
- const prev=visits.at(-1);
- if(prev&&button===backControl(state.view)&&prev.to===state.view&&prev.from===button.dataset.view){
- visits.pop();return go(prev.from,null,false,prev);
- }
+ if(button===backControl(state.view)&&currentVisit()?.from){history.back();return;}
  if(button.dataset.view==="find"&&["compare","plan"].includes(state.view)&&tabOffsets.has("find"))return go("find",null,false,{offset:tabOffsets.get("find")});
  return go(button.dataset.view,button.closest(".dv-nav-link"));
 }
 if (Object.hasOwn(findModes, button.dataset.findMode) && state.findMode !== button.dataset.findMode) {
-state.band="";state.limit=8;state.findMode = button.dataset.findMode; state.query=null;
+rememberVisit(true);startVisit("find","find","./");state.band="";state.limit=8;state.findMode = button.dataset.findMode; state.query=null;
 if(student.value&&state.route==="josaa"){student.use(state.findMode);render();persist();return;}
 state.results = false;
 render();
@@ -4360,7 +4435,7 @@ const fullFiles={...fileIds,josaa:"1wBwq7X3qEY1zLd-3-0mTXGBQmCJ6iXeK",comedk:"1F
 function fullLink(id){return "https://drive.google.com/file/d/"+fullFiles[id]+"/view";}
 for(const [id,[name]] of Object.entries(guides)){
 const tab=node("button",name);tab.type="button";tab.dataset.editionSwitch=id;tab.className="dv-chip";
-tab.onclick=()=>{state.guide=id;find("[data-pdf-status]").hidden=true;render();persist();};
+tab.onclick=()=>{if(state.guide===id)return;rememberVisit(true);state.guide=id;startVisit("guides","guides","./");updateBack("guides");find("[data-pdf-status]").hidden=true;render();persist();};
 find(".dv-route-tabs").append(tab);
 }
 let requested=false;
@@ -4916,7 +4991,7 @@ function createStudioPlus({root,settings,apply,commitLook,custom,atmosphere,stud
   ready=true;refreshNav();resetCanvas();check();
   if(location.hash.startsWith("#look=")){
    const code=location.hash.slice(6);
-   setTimeout(()=>{if(!root.querySelector("dialog[open]")){tryLook(code);history.replaceState(null,"",location.pathname+location.search)}},460)
+   setTimeout(()=>{if(!root.querySelector("dialog[open]")){tryLook(code);history.replaceState(history.state,"",location.pathname+location.search)}},460)
   }
  }
  function reset(){silence();clearTimeout(notice);focusStyle.hidden=true;openWheel(false);resetCanvas()}
@@ -5436,7 +5511,7 @@ edit.onclick=()=>{editingTask=t;plannerForm.hidden=false;find("[data-plan-new]")
 row.append(edit);row.classList.toggle("is-done",Boolean(t.done));items.append(row);}
 }
 find("[data-plan-new]").onclick=e=>{editingTask=null;plannerForm.reset();plannerForm.hidden=!plannerForm.hidden;e.currentTarget.setAttribute("aria-expanded",String(!plannerForm.hidden));if(!plannerForm.hidden){plannerForm.elements.date.value=state.planMode==="calendar"?selectedDay:dateKey(new Date());plannerForm.elements.college.focus();}};
-for(const btn of all("[data-plan-mode]"))btn.onclick=()=>{state.planMode=btn.dataset.planMode;drawPlanner();persist();};
+for(const btn of all("[data-plan-mode]"))btn.onclick=()=>{if(state.planMode===btn.dataset.planMode)return;rememberVisit(true);state.planMode=btn.dataset.planMode;startVisit("plan","plan","./");updateBack("plan");drawPlanner();persist();};
 for(const btn of all("[data-month]"))btn.onclick=()=>{displayedMonth=new Date(displayedMonth.getFullYear(),displayedMonth.getMonth()+Number(btn.dataset.month),1);selectedDay=dateKey(displayedMonth);drawPlanner();};
 find(".dv-month-grid").onclick=e=>{const btn=e.target.closest("[data-day]");if(btn){selectedDay=btn.dataset.day;drawPlanner();find('[data-day="'+selectedDay+'"]').focus();}};
 plannerForm.onsubmit=e=>{e.preventDefault();const f=plannerForm.elements,title=f.task.value.trim();if(!title){f.task.value="";f.task.reportValidity();return}if(!state.saved.includes(f.college.value))return;
@@ -6515,7 +6590,7 @@ comparisonForm.onsubmit=e=>{
  loadComparison(queryBox.value.trim());
  if(!share.hidden){
   const url=new URL('compare-colleges.html',location.href);url.searchParams.set('q',landing.title);
-  history.replaceState(null,'',url);landing.entry='compare';
+  history.replaceState(history.state,"",url);landing.entry='compare';
   document.title=landing.title+' | Divastra';
  }
 };
@@ -6701,6 +6776,7 @@ checkDate();
 let deskDay=dateKey(new Date());setInterval(()=>{if(root.isConnected&&state.view==="desk"){const now=dateKey(new Date());if(now!==deskDay){deskDay=now;drawDesk();updateDue();}else greeting();}},60000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkDate();});
 window.addEventListener("pageshow",checkDate);
+setupTrail();
 saveReading=(function remember(){
 const key="divastra-reading-v1";
 let timer,restoring=false;
@@ -6708,6 +6784,7 @@ const details=()=>all('[data-screen="'+state.view+'"] details');
 function save(){
 clearTimeout(timer);
 if(restoring||root.querySelector(".dv-neighbour,dialog[open]")||document.fullscreenElement)return;
+rememberVisit(true);
 const offset=Math.max(0,scrollY-rootStart());
 if(["home","find","desk","tools","counselling"].includes(state.view))tabOffsets.set(state.view,offset);
 try{

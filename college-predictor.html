@@ -782,6 +782,63 @@
 @media(min-width:761px){
  #divastra-decision-mock#divastra-decision-mock#divastra-decision-mock#divastra-decision-mock#divastra-decision-mock .dv-home .pdf-row .dv-feature-guide .dv-jacket{top:-40px!important;height:154px!important;overflow:visible!important}
 }
+</style><style>#divastra-decision-mock#divastra-decision-mock#divastra-decision-mock#divastra-decision-mock#divastra-decision-mock .dv-home{
+ & .dv-tool-path>li:first-child{
+  background:linear-gradient(125deg,#182b55,#32578b)!important;
+  border-color:#334d79!important;color:#fff!important;
+ }
+ & .dv-tool-path>li:first-child button{background:transparent!important;color:white!important}
+ & .dv-tool-path>li:first-child :is(strong,small,svg){color:white!important;-webkit-text-fill-color:white!important;opacity:1!important;text-shadow:none!important}
+ & .dv-tool-path>li:first-child .dv-tool-index{color:#ffe2a6!important;-webkit-text-fill-color:#ffe2a6!important}
+ & :is(.dv-home-faq,.dv-faq){
+  display:block!important;padding:clamp(16px,2.6vw,30px)!important;
+  border-radius:22px!important;border:1px solid var(--front-line)!important;
+  background:var(--dv-paper)!important;box-shadow:var(--front-shadow)!important;
+ }
+ & :is(.dv-home-faq,.dv-faq) h2{max-width:none!important;margin:0 0 18px!important;font-size:clamp(21px,2.3vw,30px)!important;letter-spacing:-.035em!important;line-height:1.22!important}
+ & :is(.dv-home-faq,.dv-faq) .choice-notes{display:contents!important}
+ & :is(.dv-home-faq,.dv-faq) details{
+  background:color-mix(in srgb,var(--dv-accent) 4%,var(--dv-paper))!important;
+  border:1px solid var(--front-line)!important;border-radius:14px!important;
+  margin:8px 0 0!important;padding:0 15px!important;min-width:0
+ }
+ & :is(.dv-home-faq,.dv-faq) details[open]{padding-bottom:14px!important;background:var(--dv-paper)!important;border-color:color-mix(in srgb,var(--dv-accent) 52%,var(--dv-paper))!important}
+ & :is(.dv-home-faq,.dv-faq) summary{font-size:15px!important;line-height:1.45!important;min-height:48px!important;box-sizing:border-box!important;font-weight:550!important;padding-block:14px!important}
+ & :is(.dv-home-faq,.dv-faq) details p{font-size:14px!important;line-height:1.65!important;margin:0!important;color:var(--dv-copy)!important}
+ & .search-links,& .dv-credit,&>details.advice{
+  background:var(--dv-paper)!important;border:1px solid var(--front-line)!important;border-radius:20px!important;
+  box-shadow:var(--front-shadow)!important;padding:18px!important;margin:20px 0 0!important;
+ }
+ & .search-links{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px!important}
+ & .search-links::before{content:"Quick links";grid-column:1/-1;font-size:17px;font-weight:650;color:var(--dv-ink);margin-bottom:4px}
+ & .search-links[aria-label="Detailed counselling options"]{grid-template-columns:1fr 1fr}
+ & .search-links a,& .dv-credit nav a{display:flex!important;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;font-size:14px!important;text-align:center;padding:9px!important;background:color-mix(in srgb,var(--dv-accent) 6%,var(--dv-paper))!important;color:var(--dv-ink)!important;border:0!important;border-radius:12px!important}
+ & .dv-credit{display:grid!important;grid-template-columns:1fr 1.6fr;gap:18px!important;align-items:center}
+ & .dv-credit nav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px!important}
+ & .dv-credit .credit-line{grid-column:1/-1;border-top:1px solid var(--front-line)!important;padding:14px 0 0!important;margin:0!important}
+ & .dv-credit .credit-line:only-child{border:0!important;padding:0!important}
+ & :is(.dv-credit nav,.search-links) a:hover{background:color-mix(in srgb,var(--dv-accent) 13%,var(--dv-paper))!important}
+ @media(max-width:850px){
+  & .search-links,& .dv-credit nav{grid-template-columns:1fr 1fr}
+  & .dv-credit{grid-template-columns:1fr}
+  & .dv-credit nav a,& .search-links a{font-size:13px!important}
+ }
+}
+@media (pointer:coarse),(display-mode:standalone){
+ #divastra-decision-mock{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+ #divastra-decision-mock,#divastra-decision-mock :is(button,summary,nav,a,label,header,footer,svg,img){-webkit-user-select:none;user-select:none}
+ #divastra-decision-mock :is(input,textarea,select,[contenteditable=true],code,pre,[data-copy-code],.dv-zoom-window,[data-pdf-status],.dv-reader-register,.dv-notes-grid,[data-resources]){
+  -webkit-user-select:text;user-select:text
+ }
+ #divastra-decision-mock#divastra-decision-mock :is(input:not([type=range],[type=checkbox],[type=radio],[type=color]),textarea,select){font-size:16px!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ #divastra-decision-mock :is(.dv-home-faq,.dv-faq) details[open]>p{animation:work-reveal .22s ease-out}
+}
+#divastra-decision-mock#divastra-decision-mock#divastra-decision-mock#divastra-decision-mock#divastra-decision-mock .dv-home :is(.dv-home-faq,.dv-faq) details[open]{
+ & p{background:none!important;border:0!important;padding:0!important}
+ & summary:before{display:none!important}
+}
 </style></head><body data-entry="find" data-mode="rank" data-title="JEE Main & Advanced college predictor"><noscript>Please enable JavaScript to use Divastra.</noscript><style>
 [data-seat-panel]{padding:12px 16px;margin:12px 0;border:1px solid #566aa038;background:#93a1c112;border-radius:18px;min-width:0}
 [data-seat-title]{font-size:14px;cursor:pointer;font-weight:700}
@@ -961,7 +1018,7 @@
 <details class="dv-pop"><summary>Where should I start if I only know my marks?</summary><p>Choose By marks for a JEE Main estimate. Save options to Profile and compare them for free.</p><button class="dv-button dv-secondary" data-view="find">Find colleges →</button></details>
 <div class="choice-notes"><details class="dv-pop"><summary>Do I need to pay to get started?</summary><p>No. Find Colleges, saving and comparisons are free. Choose the ₹501 PDF if you want a suggested order for one route, or the ₹5,000 session for personal guidance. You don’t need to buy both.</p></details><details class="dv-pop"><summary>What if our family is weighing cost against branch choice?</summary><p>I’ll help you weigh tuition, living costs and travel against the subjects you’ll study and the careers you’re interested in. You’ll understand the reasons for my recommendation so you can discuss it at home.</p></details><details class="dv-pop"><summary>Does a preference number tell me my admission chances?</summary><p>No. It shows the suggested order of choices in this PDF. It isn’t a cutoff or a personalised prediction. Check eligibility and deadlines on the official counselling portal. Neither service guarantees a seat.</p></details><details class="dv-pop"><summary>What if choice filling closes today?</summary><p>PDF access can take 24–48 hours after payment verification. The session time is confirmed within 24–48 hours of registration, and the call may be later. If your deadline is sooner, follow the official portal’s instructions now.</p></details><details class="dv-pop"><summary>I registered but can’t open the PDF. What should I check?</summary><p>Look for the access confirmation in your inbox or spam folder. Once it arrives, select View PDF for your registered route and switch to the Google account used on the form. You can use that account on any device.</p></details></div></section>
 <nav class="search-links" aria-label="Admissions resources"><a href="counselling.html">Counselling</a><a href="rankPredictor.html">JEE Main rank predictor</a><a href="college-predictor.html">College predictor</a><a href="compare-colleges.html">Compare colleges</a></nav><footer class="dv-home-footer"><div><strong class="brand-name"><span class="pr-emblem" aria-hidden="true"><i></i><b></b><em></em></span>Divastra</strong><small>Student guidance by Prabhat Ranjan</small></div>
-<nav aria-label="Footer"><a href="#dv-home-title">Counselling</a><a href="#dv-home-offers-title">PDFs</a><a href="#dv-partners-title">Partner codes</a><a href="#dv-free-title">Free tools</a></nav>
+<nav aria-label="Footer"><a href="#dv-home-title">One-on-one</a><a href="#dv-home-offers-title">PDFs</a><a href="#dv-partners-title">Partner codes</a><a href="#dv-free-title">Free tools</a></nav>
 </footer>
 </section>
 
@@ -1470,4 +1527,4 @@
 }
 </style>
 
-<script src="admissions.js?v=2f91f7506011"></script></body></html>
+<script src="admissions.js?v=75e38fa8d049"></script></body></html>
