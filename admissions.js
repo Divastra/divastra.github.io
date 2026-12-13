@@ -3479,7 +3479,7 @@ for(const panel of all(".pr-trust")){
  quotes.forEach((el,j)=>el.hidden=i!==j);
  });
 }
-const sharedOffers = [find(".dv-service-hero"),find(".dv-service-index"),find(".dv-partners")];
+const sharedOffers = [find(".student-hub"),find(".dv-service-hero"),find(".dv-service-index"),find(".dv-partners")];
 const travelMs=360;
 const alignHighlight=(function glide(){
 const nav=find(".dv-nav"),marker=node("span","");
@@ -4529,7 +4529,7 @@ if(!opening&&document.fullscreenElement===preview)document.exitFullscreen();
 trigger.setAttribute("aria-expanded",String(opening));
 trigger.textContent=opening?"Hide Sample PDF":"View Sample PDF";
 if(opening)preview.scrollIntoView({block:"nearest"});
-else trigger.focus({preventScroll:false});
+else if(!trigger.closest("details:not([open])"))trigger.focus({preventScroll:false});
 }
 trigger.onclick=toggleSample;close.onclick=toggleSample;actions.append(trigger);
 }
@@ -4545,6 +4545,39 @@ for(const arrow of all("[data-page]"))arrow.disabled=shelfPage+Number(arrow.data
 }
 for(const arrow of all("[data-page]"))arrow.onclick=()=>{shelfPage+=Number(arrow.dataset.page);pageShelf();};
 pageShelf();
+(()=>{
+ const holder=find('.dv-guide-shelf'),featured=find('.dv-feature-guide');
+ const rows=[];
+ const names={josaa:'National counselling',comedk:'Karnataka',uptac:'Uttar Pradesh',jceceb:'Jharkhand'};
+ for(const [index,article] of [featured,...shelf].entries()){
+  const id=article.dataset.route||'josaa';
+  const row=node('details',''),heading=node('summary',''),label=node('strong',guides[id][0]);
+  row.className='pdf-row';row.dataset.pdf=id;row.setAttribute('name','divastra-pdf-route');
+  heading.append(label,node('small',names[id]));
+  if(!index){heading.append(article.querySelector('.dv-best'));row.open=true}
+  const body=node('div','');body.className='pdf-content';
+  body.append(article);
+  if(id==='comedk'){
+   const preview=find('#sample-comedk');body.append(preview.previousSibling,preview);
+  }
+  row.append(heading,body);
+  row.addEventListener('toggle',()=>{
+   if(row.open){
+    for(const other of rows)if(other!==row)other.open=false;
+   }else row.querySelector('.dv-sample-toggle[aria-expanded=true]')?.click();
+  });
+  heading.addEventListener('click',()=>{
+   if(row.open)return;
+   requestAnimationFrame(()=>{
+    const bounds=heading.getBoundingClientRect();
+    if(bounds.top<80||bounds.bottom>innerHeight-130)heading.scrollIntoView({block:'start',behavior:'instant'});
+   });
+  });
+  rows.push(row);
+ }
+ holder.replaceChildren(...rows);
+})();
+
 for (const item of all("[data-plan-check]")) {
 item.addEventListener("change", () => {
 const id = item.dataset.planCheck;
@@ -5461,35 +5494,40 @@ find("[data-local-day]").textContent=now.toLocaleDateString("en-IN",{weekday:"sh
 find("#dv-desk-title").textContent="Good "+(hour<12?"morning":hour<17?"afternoon":"evening")+(name?", "+name.split(/\s+/)[0]:"");
 }
 function homeResume(){
- const panel=find(".home-resume"),actions=find(".resume-actions"),last=research.latest();
- const p=student.value,ids=state.saved;
- panel.hidden=!(last||p||ids.length||state.tasks.length||state.sets.length);
- actions.replaceChildren();
- if(panel.hidden)return;
- const today=dateKey(new Date()),open=state.tasks.filter(t=>!t.done).sort((a,b)=>a.date.localeCompare(b.date)),future=open.filter(t=>t.date>=today);
- const tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);
- const tile=(icon,label,title,fn,detail,urgent=false)=>{
-  const btn=node("button",""),badge=node("span",""),copy=node("span",""),pic=node("i","");
-  btn.type="button";btn.className="cursor-interaction";btn.onclick=fn;
-  btn.dataset.urgent=String(urgent);badge.className="resume-symbol";pic.dataset.lucide=icon;pic.setAttribute("aria-hidden","true");
-  badge.append(pic);badge.setAttribute("aria-hidden","true");badge.dataset.fallback=({"history":"↶","calendar-days":"▦","arrow-up-right":"↗","notebook-tabs":"▤"})[icon];copy.append(node("small",label),node("strong",compactInstitute(title)));btn.dataset.resumeKind=icon;btn.append(badge,copy);
-  btn.setAttribute("aria-label",label+" · "+(detail||title));btn.dataset.tooltip=detail||title;
-  actions.append(btn);
- };
- if(last)tile("history",last.label,last.title,last.open,last.detail);
- else if(ids.length){
- const id=ids.includes(state.profile)?state.profile:ids.at(-1);
- tile("notebook-tabs","My shortlist",course(id),()=>{state.profile=id;go("profile")});
+ const panel=find('.student-hub'),items=panel.querySelector('.hub-items'),last=research.latest();
+ const saved=state.saved,sets=state.sets,p=student.value,today=dateKey(new Date());
+ const tasks=state.tasks.filter(t=>!t.done&&saved.includes(t.college)).sort((a,b)=>a.date.localeCompare(b.date));
+ const next=tasks.find(t=>t.date>=today),late=tasks.filter(t=>t.date<today);
+ const returning=!!(saved.length||sets.length||last||p||tasks.length);
+ const date=t=>t.date===today?'Today':localDay(t.date).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+ panel.toggleAttribute('data-returning',returning);
+ panel.querySelector('strong').textContent=returning?'Continue':'Student tools';
+ const status=[];
+ if(saved.length)status.push(saved.length+' saved');
+ if(next)status.push(date(next)+' · '+next.title);
+ else if(late.length)status.push(late.length+' overdue');
+ else if(sets.length)status.push(sets.length+' comparison'+(sets.length===1?'':'s'));
+ else if(last)status.push(last.title);
+ panel.querySelector('small').textContent=status.join('  ·  ')||(returning?'Your profile and next steps':'Predict, compare & plan for free');
+ items.replaceChildren();
+ function tile(icon,label,detail,run){
+  const button=node('button',''),symbol=node('i',''),copy=node('span','');
+  button.type='button';symbol.dataset.lucide=icon;symbol.setAttribute('aria-hidden','true');
+  copy.append(node('strong',label),node('small',detail));button.append(symbol,copy);button.onclick=run;
+  items.append(button);
  }
- const task=future[0];
- if(task){
- const due=task.date===today?"Today":task.date===dateKey(tomorrow)?"Tomorrow":localDay(task.date).toLocaleDateString("en-IN",{day:"numeric",month:"short"});
- const name=aliases(cutoffOptions[task.college][0]).split(" ")[0];
- tile("calendar-days",due,task.title+" · "+name,()=>openPlannerTask(task),task.title+" · "+course(task.college)+" · "+dayLabel(task.date),task.date<=dateKey(tomorrow));
- }
- suggestStep((label,fn,reason)=>tile("arrow-up-right",reason?.startsWith("Overdue")?"Overdue":"Next step",label,fn,reason?label+" · "+reason:label),today,future,open,p,true);
- globalThis.lucide?.createIcons({root:panel,attrs:{width:17,height:17}});
+ if(last)tile('history',last.label,last.title,last.open);
+ if(next)tile('calendar-days',date(next)+' · '+next.title,compactInstitute(cutoffOptions[next.college][0]),()=>openPlannerTask(next));
+ if(late.length){const t=late.at(-1);tile('calendar-days',late.length+' overdue',t.title+' · '+date(t),()=>openPlannerTask(t))}
+ if(saved.length)tile('notebook-pen','Saved colleges',saved.length+' options · Notes & contacts',()=>go('desk'));
+ else tile('graduation-cap','Find colleges','Search by marks or rank',()=>go('find'));
+ tile('columns-3','Compare colleges',sets.length?sets.length+' saved · Open dashboard':'Weigh your priorities',()=>go('compare'));
+ tile('calendar-days','Application planner',tasks.length?tasks.length+' pending':'Keep track of dates',()=>go('plan'));
+ tile('grid-2x2','Free tools','Explore all 11 tools',()=>go('tools'));
+ tile('notebook-tabs','Profile',p?'Review your activity':'Set up your profile',()=>go('desk'));
+ globalThis.lucide?.createIcons({root:items,attrs:{width:18,height:18}});
 }
+
 function suggestStep(action,today,future,open,p,home){
 const soon=new Date();soon.setDate(soon.getDate()+3);
 const browse=()=>{student.use("rank");go("find");};
@@ -6684,7 +6722,7 @@ for(const [name,y] of Object.entries(saved.tabs||{}))if(screens.has(name)&&Numbe
 state.view=saved.view;
 if(Object.hasOwn(guides,saved.guide))state.guide=saved.guide;
 render();
-details().forEach((d,i)=>{if(saved.expanded?.[i]===true)d.open=true;});
+details().forEach((d,i)=>{if(!d.matches(".student-hub,.pdf-row,.quiet-guide")&&saved.expanded?.[i]===true)d.open=true;});
 restoring=true;
 const jump=()=>{
 window.scrollTo({top:rootStart()+saved.offset,behavior:"instant"});
@@ -6694,7 +6732,7 @@ jump();
 function finish(){
 if(!restoring)return;
 jump();restoring=false;
-if(state.view===saved.view&&(state.view!=="home"||find(".home-resume").hidden))welcome();
+if(state.view===saved.view&&(state.view!=="home"||!find(".student-hub").hasAttribute("data-returning")))welcome();
 }
 function interrupt(){restoring=false;}
 for(const type of ["pointerdown","keydown","wheel","touchstart"])window.addEventListener(type,interrupt,{once:true,passive:true});
