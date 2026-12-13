@@ -280,6 +280,97 @@
   & .shop-tab{padding-inline:3px!important}
  }
 }
+</style><style>#divastra-decision-mock#divastra-decision-mock#divastra-decision-mock {
+ & .dv-screen:is([data-screen=utility],[data-screen=profile],[data-screen=plan]){
+  --kit-edge:color-mix(in srgb,var(--dv-ink) 17%,var(--dv-paper));
+  --kit-well:color-mix(in srgb,var(--dv-accent) 6%,var(--dv-paper));
+  --kit-shadow:0 3px 6px -4px #11244318,0 14px 32px -20px #14254340;
+  &>button:first-child{padding:0 6px!important;margin:0!important;min-height:36px!important}
+  & :is(input:not([type=checkbox]),textarea,select){font-size:16px!important;background:var(--kit-well)!important;color:var(--dv-ink)!important;border:1px solid var(--kit-edge)!important;border-radius:12px!important;min-height:46px;max-width:100%;width:100%;min-width:0;box-sizing:border-box}
+  & :is(input,textarea,select):focus-visible{outline:2px solid var(--dv-accent)!important;outline-offset:2px}
+  & summary{cursor:pointer}
+ }
+ & [data-screen=utility]{width:100%;max-width:840px!important;margin-inline:auto!important}
+ & .kit-heading{display:flex;gap:14px;align-items:center;margin:16px 0 22px}
+ & .kit-heading h1,& .kit-planner h1,& [data-screen=profile] header h1{margin:0!important;font-size:clamp(24px,3vw,34px)!important;letter-spacing:-.035em!important;line-height:1.16!important;overflow-wrap:anywhere}
+ & .kit-heading .shop-icon{display:grid;place-items:center;flex:none;width:50px;height:50px;border-radius:15px;background:linear-gradient(145deg,color-mix(in srgb,var(--tile) 70%,white),var(--tile) 65%);color:#fff;box-shadow:inset 0 1px 2px #fff5,0 4px 8px -4px var(--tile)}
+ & .kit-heading svg{width:25px;height:25px}
+ & .kit-content{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);align-items:start}
+ & :is(.kit-card,.kit-total,.kit-planner,[data-screen=profile] header,[data-screen=profile] .dv-block,[data-screen=plan] .dv-agenda){
+  min-width:0;border:1px solid var(--kit-edge)!important;padding:clamp(16px,2.4vw,26px)!important;background:var(--dv-paper)!important;border-radius:20px!important;box-shadow:var(--kit-shadow)!important;
+ }
+ & .kit-card h2,& [data-plan-heading]{font-size:19px!important;letter-spacing:-.02em;margin:0 0 14px!important}
+ & .kit-card p,& .kit-planner p{font-size:14px;line-height:1.5;color:var(--dv-copy);margin:8px 0 16px;overflow-wrap:anywhere}
+ & .kit-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;align-items:end}
+ & .kit-fields label{display:grid!important;gap:7px!important;font-size:14px!important;font-weight:550!important;line-height:1.4;min-width:0}
+ & .kit-fields input{padding:11px!important;margin:0!important}
+ & .kit-fields>button,& [data-kind=log] :is(.kit-fields label:first-child,.kit-fields label:last-of-type,.kit-result){grid-column:1/-1}
+ & .kit-result:empty{display:none!important}
+ & .kit-help{display:block;margin-top:16px;color:var(--dv-copy);font-size:13px;line-height:1.55}
+ & .kit-total{background:linear-gradient(125deg,#182e52,#315783)!important;color:white!important;position:relative;overflow:hidden}
+ & [data-kind=board] .kit-total{background:linear-gradient(125deg,#123d45,#216b61)!important}
+ & .kit-total:after{content:'';width:150px;height:150px;position:absolute;right:-75px;top:-65px;border:1px solid #ffffff30;border-radius:50%;box-shadow:0 0 0 14px #ffffff08,0 0 0 28px #ffffff08}
+ & .kit-total>*{position:relative;z-index:1;color:white!important;overflow-wrap:anywhere}
+ & .kit-total small{font-size:14px;font-weight:550}
+ & .kit-total output{display:block;font-size:clamp(27px,4vw,36px)!important;font-weight:650;line-height:1.2;margin:10px 0;font-variant-numeric:tabular-nums}
+ & .kit-total p{margin:0;font-size:14px;opacity:.92}
+ & [data-kind=timer] .kit-card{text-align:center;width:min(100%,490px);justify-self:center;padding-block:28px!important}
+ & .kit-dial{width:min(68vw,248px);aspect-ratio:1;margin:24px auto 28px;border-radius:50%;padding:9px;background:conic-gradient(#7751b3 var(--left),var(--kit-well) 0);box-shadow:0 12px 26px -12px #674aa247}
+ & .kit-clock{display:grid;align-content:center;gap:4px;height:100%;border-radius:50%;background:var(--dv-paper)}
+ & .kit-clock output{font-size:clamp(40px,12vw,52px)!important;font-variant-numeric:tabular-nums;line-height:1.18;font-weight:600;letter-spacing:-.05em}
+ & .kit-phase{color:var(--dv-copy);font-size:14px}
+ & .kit-actions{display:grid;grid-template-columns:1.5fr 1fr;gap:10px}
+ & .kit-options{display:grid;gap:10px;margin-bottom:16px}
+ & .kit-row{display:flex!important;align-items:center;gap:12px;padding:14px!important;border:1px solid var(--kit-edge)!important;border-radius:14px!important;background:var(--kit-well)!important;text-align:left;max-width:100%;width:100%;min-width:0}
+ & .kit-copy{display:grid;gap:4px;flex:1;min-width:0;overflow-wrap:anywhere;font-size:15px}
+ & .kit-copy small{font-size:13px;color:var(--dv-copy)}
+ & .kit-copy p{margin:0}
+ & .kit-index{font-size:14px;font-weight:650;align-self:flex-start;color:var(--dv-accent)}
+ & .kit-moves{display:flex;gap:6px}
+ & .kit-moves button{padding:0!important;min-height:44px!important;width:44px!important;font-size:20px!important}
+ & .kit-moves button:disabled{opacity:.4}
+ & .kit-open{font-size:26px}
+ & .kit-history .kit-row{margin-block:10px}
+ & .kit-history button{width:auto!important;flex:none;padding:8px!important}
+ & .kit-planner,& [data-screen=profile] header{margin:14px 0 18px!important;box-shadow:inset 0 4px 0 #23867a,var(--kit-shadow)!important}
+ & .kit-planner p{margin-bottom:0!important}
+ & .kit-planner button:not([hidden]){margin-top:16px!important}
+ & [data-screen=plan] .dv-agenda[hidden]{display:none!important}
+ & [data-screen=plan] .dv-agenda-bar{gap:10px!important;flex-wrap:wrap;margin-bottom:18px!important}
+ & [data-plan-form]:not([hidden]){border-radius:14px;background:var(--kit-well)!important;padding:14px!important;margin:12px 0 18px}
+ & [data-screen=profile] .dv-notes-grid{gap:18px!important}
+ & [data-screen=profile] .dv-notes-grid .dv-block{margin:0!important}
+ & [data-screen=profile] .dv-pop{margin:8px 0!important}
+ & [data-screen=find] .brand-finder h1{font-size:clamp(24px,3.2vw,40px)!important;line-height:1.2!important}
+ & [data-screen=find][data-finding=browse] .fc-fields{display:none!important}
+ & [data-screen=find][data-finding=browse] [data-help]{display:none!important}
+ @media(min-width:760px){
+  & .kit-content:is([data-kind=cost],[data-kind=board],[data-kind=log]:has(.kit-history)){grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+ }
+ @media(max-width:520px){
+  & .kit-moves{flex-direction:column}
+  & .kit-fields label{font-size:13px!important}
+  & .kit-card{padding:16px!important}
+  & .kit-row{gap:9px;padding:10px!important}
+  & [data-kind=board] .kit-fields label:last-child{grid-column:1/-1}
+  & [data-screen=plan] .dv-agenda-bar [data-plan-new]:not([hidden]){width:100%!important}
+  & [data-screen=profile] header{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  & [data-screen=profile] header>*{grid-column:1!important;grid-row:auto!important;min-width:0;margin:0!important}
+ }
+}
+#divastra-decision-mock#divastra-decision-mock#divastra-decision-mock#divastra-decision-mock {
+ & [data-screen=utility] .kit-content{padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+ & [data-kind=cost] .kit-total{background:linear-gradient(125deg,#182e52,#315783)!important}
+ & [data-kind=board] .kit-total{background:linear-gradient(125deg,#123d45,#216b61)!important}
+ & .kit-total{border:none!important}
+ & .kit-total :is(output,small,p){color:white!important}
+ & [data-kind=cost] .kit-fields label{font-size:13px!important}
+ & .kit-clock{color:var(--dv-ink)}
+ & .kit-card .kit-actions button{width:100%!important}
+ & [data-screen=utility] .kit-row .kit-moves button{min-width:44px!important}
+ & [data-screen=utility] [data-kind=books] .kit-row{white-space:normal!important}
+ & [data-screen=utility] .kit-options{min-width:0;grid-template-columns:minmax(0,1fr)}
+}
 </style></head><body data-entry="find" data-mode="marks" data-title="JEE Main rank predictor from marks"><noscript>Please enable JavaScript to use Divastra.</noscript><style>
 [data-seat-panel]{padding:12px 16px;margin:12px 0;border:1px solid #566aa038;background:#93a1c112;border-radius:18px;min-width:0}
 [data-seat-title]{font-size:14px;cursor:pointer;font-weight:700}
@@ -477,7 +568,7 @@
 <button data-launch="rank"><i data-lucide="graduation-cap" aria-hidden="true"></i><strong>College predictor</strong><span>Check JEE Main or Advanced ranks against 2026 cutoffs.</span><b>Find colleges →</b></button>
 <button data-launch="browse"><i data-lucide="search" aria-hidden="true"></i><strong>College directory</strong><span>Look up branches, institutes and quotas.</span><b>Browse →</b></button>
 </section><section class="ws-set"><h2>Plan your applications</h2><button data-view="plan"><i data-lucide="calendar-days" aria-hidden="true"></i><strong>Application planner</strong><span>Organise deadlines by date or task.</span><b>Open planner →</b></button>
-<button data-view="desk"><i data-lucide="notebook-pen" aria-hidden="true"></i><strong>College notebooks</strong><span>Track applications, scholarships, contacts and links.</span><b>Profile →</b></button>
+<button data-mini="books"><i data-lucide="notebook-pen" aria-hidden="true"></i><strong>College notebooks</strong><span>Track applications, scholarships, contacts and links.</span><b>Profile →</b></button>
 
 <button data-mini="cost"><i data-lucide="wallet" aria-hidden="true"></i><strong>College cost planner</strong><span>Estimate tuition, living costs and scholarships.</span><b>Calculate →</b></button>
 <button data-mini="order"><i data-lucide="list-ordered" aria-hidden="true"></i><strong>Choice order</strong><span>Arrange your saved options for choice filling.</span><b>Arrange →</b></button>
@@ -633,8 +724,8 @@
 <div class="dv-notes-grid">
 <div class="dv-block">
 <label>My notes<textarea data-field="notes" rows="3" placeholder="What stood out about this college?"></textarea></label>
-<label>Pros<textarea data-field="pros" rows="2" placeholder="Reasons to choose it"></textarea></label>
-<label>Cons<textarea data-field="cons" rows="2" placeholder="Trade-offs to consider"></textarea></label>
+<details class="dv-pop"><summary>Pros and cons</summary><label>Pros<textarea data-field="pros" rows="2" placeholder="Reasons to choose it"></textarea></label>
+<label>Cons<textarea data-field="cons" rows="2" placeholder="Trade-offs to consider"></textarea></label></details>
 <details class="dv-pop"><summary>Fees and scholarships</summary>
 <label>Annual fees (₹)<input type="number" min="0" step="any" data-field="fees"></label>
 <label>Annual scholarship (₹)<input type="number" min="0" step="any" data-field="aid"></label>
@@ -656,7 +747,7 @@
 </section>
 <section class="dv-screen" data-screen="plan" aria-labelledby="dv-plan-title" hidden>
 <button type="button" class="dv-button dv-quiet" data-view="desk">← Profile</button>
-<h1 id="dv-plan-title">Application planner</h1><p class="dv-lead" data-plan-next></p><button class="dv-button dv-primary" type="button" data-view="find" data-plan-find>Find colleges to save</button>
+<div class="kit-planner"><h1 id="dv-plan-title">Application planner</h1><p class="dv-lead" data-plan-next></p><button class="dv-button dv-primary" type="button" data-view="find" data-plan-find>Find colleges to save</button></div>
 <div class="dv-block dv-agenda"><div class="dv-agenda-bar"><div role="group" aria-label="Planner view"><button type="button" class="dv-chip" data-plan-mode="list">To-do list</button><button type="button" class="dv-chip" data-plan-mode="calendar">Calendar</button></div><button type="button" class="dv-button dv-primary" data-plan-new aria-expanded="false">Add a date</button></div>
 <form data-plan-form hidden><label>Saved college<select name="college" required></select></label><label>Task<input name="task" list="dv-task-ideas" placeholder="Application deadline" required maxlength="120"></label><datalist id="dv-task-ideas"><option>Application opens</option><option>Application deadline</option><option>Result announcement</option><option>Document verification</option><option>Admission fee due</option></datalist><label>Date<input type="date" required name="date"></label><label>Note (optional)<input name="note" maxlength="250" placeholder="Documents, time or reminder"></label><button class="dv-button dv-primary">Save date</button></form>
 <div data-plan-calendar hidden><div class="dv-agenda-bar"><button type="button" class="dv-button dv-quiet" data-month="-1" aria-label="Previous month">←</button><strong data-plan-month></strong><button type="button" class="dv-button dv-quiet" data-month="1" aria-label="Next month">→</button></div><div class="dv-month-grid"></div></div>
@@ -978,4 +1069,4 @@
 }
 </style>
 
-<script src="admissions.js?v=4f2a3e0d657b"></script></body></html>
+<script src="admissions.js?v=c597a76ea5c5"></script></body></html>

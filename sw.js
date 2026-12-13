@@ -1,8 +1,8 @@
 "use strict";
 const base=self.registration.scope;
 const prefix="divastra-notebook:"+base+":";
-const version=prefix+"4f2bf118b3c98d75";
-const assets={"index.html":"6a1bdf88e3fa6136c3c864490836173b10bd1fcc6f3406d2e4fa9181793b577a","manifest.webmanifest":"8035898bafd841be7cb277e20efa99503cf3a4eafe80cf6a40564b59aae3c2dd","icon-180.png":"99aa0ea44be65bfdca153a0cf37bccf54480361f22d04809d3260d7d859bfc46","icon-192.png":"c0c971865d3bd79140476ba0d7b9f20a13318019b85d27f4cd90a1151afef517","icon-512.png":"7da5644f46863ee8b453a0be827b2bcfc64f0b216b0f0bd9e1bfa153b9592609","counselling.html":"e071604a949a0d950cd528f7e9316213d0fbaeaa395bae3c1fde05a749132898","rankPredictor.html":"a03fb644215527f79af0d7e2b6e12f2a540d0d8a20d5e7b51eabac1b03c5cb45","admissions.js":"4f2a3e0d657b18016e933df2cb08dae8fa21098e49833a5986635d1bb2c853d1"};
+const version=prefix+"bedb6f770cbf3ff7";
+const assets={"index.html":"ae84a5c0a7e7a78c642be0af7f2f5004aa2c6053557a70d5cbafbf5ec89f35e0","manifest.webmanifest":"8035898bafd841be7cb277e20efa99503cf3a4eafe80cf6a40564b59aae3c2dd","icon-180.png":"99aa0ea44be65bfdca153a0cf37bccf54480361f22d04809d3260d7d859bfc46","icon-192.png":"c0c971865d3bd79140476ba0d7b9f20a13318019b85d27f4cd90a1151afef517","icon-512.png":"7da5644f46863ee8b453a0be827b2bcfc64f0b216b0f0bd9e1bfa153b9592609","counselling.html":"510f222c850be013f72898dd2035ed4048cef288308400ed0176005036db0c19","rankPredictor.html":"e8a0d2c96bdbd2b5607d820e978db98c7287ca83b221631ae069a66e9060adb0","admissions.js":"c597a76ea5c57bb0ba17c1800a616690c334c03c75879789947287056949d144"};
 const page=new URL("index.html",base).href;
 const urls=new Map(Object.keys(assets).map(path=>[new URL(path,base).href,path]));
 // Cache only the public application files. Never intercept third-party requests.
