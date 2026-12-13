@@ -839,6 +839,16 @@
  & p{background:none!important;border:0!important;padding:0!important}
  & summary:before{display:none!important}
 }
+#divastra-decision-mock .dv-exit-hint{
+ position:fixed;bottom:calc(96px + env(safe-area-inset-bottom));left:50%;translate:-50% 0;z-index:99999;
+ width:max-content;max-width:90vw;box-sizing:border-box;padding:12px 19px;border-radius:24px;
+ color:var(--dv-paper);background:var(--dv-ink);font-size:14px;font-weight:550;text-align:center;
+ box-shadow:0 8px 28px #10142c38;pointer-events:none
+}
+#divastra-decision-mock .dv-exit-hint[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){#divastra-decision-mock .dv-exit-hint:not([hidden]){animation:dv-exit-toast 2s ease both}}
+@keyframes dv-exit-toast{0%,100%{opacity:0;transform:translateY(6px)}10%,88%{opacity:1;transform:none}}
+@media(min-width:761px){#divastra-decision-mock .dv-exit-hint{bottom:36px}}
 </style><style>#divastra-decision-mock#divastra-decision-mock#divastra-decision-mock#divastra-decision-mock#divastra-decision-mock [data-screen=find] {
  --finder-edge:color-mix(in srgb,var(--dv-ink) 17%,var(--dv-paper));
  --finder-ink:var(--dv-ink);
@@ -5762,6 +5772,29 @@ const backControl=v=>v==="guides"?find("[data-guide-return]"):find('[data-screen
 const trailKey='divastraRouteV1';
 const currentVisit=()=>history.state?.[trailKey];
 let traversing=false;
+const exitHint=node('div','Press Back again to close Divastra');
+exitHint.className='dv-exit-hint';
+exitHint.setAttribute('role','status');
+exitHint.hidden=true;
+root.append(exitHint);
+let exitTimeout,exitPending=null,trailDepth=0,fromAnchor=false;
+function resetExit(){
+ clearTimeout(exitTimeout);exitHint.hidden=true;
+ if(currentVisit()?.exitBase&&state.view==='home'){
+  const data={...currentVisit(),exitBase:false,depth:1};
+  history.pushState({[trailKey]:data},'');
+  trailDepth=1;
+ }
+}
+function showExitHint(home){
+ const entry={...home,view:'home',from:null,exitBase:true,depth:0};
+ history.replaceState({[trailKey]:entry},'','./');
+ trailDepth=0;
+ root.querySelector('.dv-swipe-tip')?.remove();exitHint.hidden=false;
+ clearTimeout(exitTimeout);
+ exitTimeout=setTimeout(resetExit,2000);
+}
+
 function routeData(view){
  const data={view};
  if(view==='guides')data.guide=state.guide;
@@ -5784,7 +5817,9 @@ function rememberVisit(refresh=false){
  try{history.replaceState({[trailKey]:data},'')}catch{}
 }
 function startVisit(view,from,url){
- history.pushState({[trailKey]:{...routeData(view),from,offset:0}},'',url);
+ resetExit();
+ history.pushState({[trailKey]:{...routeData(view),from,offset:0,depth:trailDepth+1,anchor:view===state.view&&String(url).includes('#')}},'',url);
+ trailDepth++;fromAnchor=!!currentVisit()?.anchor;
 }
 function updateBack(view){
  const button=backControl(view),prev=currentVisit()?.from;
@@ -5796,11 +5831,27 @@ function updateBack(view){
 }
 function setupTrail(){
  if('scrollRestoration' in history)history.scrollRestoration='manual';
- history.replaceState({[trailKey]:{...routeData(state.view),offset:scrollY,title:document.title}},'');
+ trailDepth=currentVisit()?.depth||0;
+ const first={...routeData(state.view),offset:scrollY,title:document.title,depth:trailDepth,exitBase:state.view==='home'&&!trailDepth};
+ history.replaceState({[trailKey]:first},'');
+ resetExit();
+ window.addEventListener('pageshow',e=>{if(e.persisted)resetExit()});
+ window.addEventListener('pagehide',()=>{clearTimeout(exitTimeout);exitHint.hidden=true});
  rememberVisit(true);
  window.addEventListener('popstate',event=>{
   const visit=event.state?.[trailKey];
   if(!visit||!screens.has(visit.view))return;
+  if(exitPending){
+   if(visit.depth===0){const home=exitPending;exitPending=null;showExitHint(home);return}
+   exitPending=null;
+  }
+  if(state.view==='home'&&visit.depth<trailDepth&&!fromAnchor){
+   const home={offset:Math.max(0,scrollY-rootStart()),title:document.title};
+   if(visit.depth>0){exitPending=home;history.go(-visit.depth)}
+   else showExitHint(home);
+   return;
+  }
+  clearTimeout(exitTimeout);exitHint.hidden=true;trailDepth=visit.depth||0;fromAnchor=!!visit.anchor;
   traversing=true;
   try{
    for(const d of root.querySelectorAll('dialog[open]'))d.close();

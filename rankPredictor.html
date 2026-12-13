@@ -839,6 +839,16 @@
  & p{background:none!important;border:0!important;padding:0!important}
  & summary:before{display:none!important}
 }
+#divastra-decision-mock .dv-exit-hint{
+ position:fixed;bottom:calc(96px + env(safe-area-inset-bottom));left:50%;translate:-50% 0;z-index:99999;
+ width:max-content;max-width:90vw;box-sizing:border-box;padding:12px 19px;border-radius:24px;
+ color:var(--dv-paper);background:var(--dv-ink);font-size:14px;font-weight:550;text-align:center;
+ box-shadow:0 8px 28px #10142c38;pointer-events:none
+}
+#divastra-decision-mock .dv-exit-hint[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){#divastra-decision-mock .dv-exit-hint:not([hidden]){animation:dv-exit-toast 2s ease both}}
+@keyframes dv-exit-toast{0%,100%{opacity:0;transform:translateY(6px)}10%,88%{opacity:1;transform:none}}
+@media(min-width:761px){#divastra-decision-mock .dv-exit-hint{bottom:36px}}
 </style><style>#divastra-decision-mock#divastra-decision-mock#divastra-decision-mock#divastra-decision-mock#divastra-decision-mock [data-screen=find] {
  --finder-edge:color-mix(in srgb,var(--dv-ink) 17%,var(--dv-paper));
  --finder-ink:var(--dv-ink);
@@ -1727,4 +1737,4 @@
 }
 </style>
 
-<script src="admissions.js?v=c019608bad29"></script></body></html>
+<script src="admissions.js?v=f01475f12129"></script></body></html>

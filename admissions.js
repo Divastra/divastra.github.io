@@ -4049,6 +4049,29 @@ const backControl=v=>v==="guides"?find("[data-guide-return]"):find('[data-screen
 const trailKey='divastraRouteV1';
 const currentVisit=()=>history.state?.[trailKey];
 let traversing=false;
+const exitHint=node('div','Press Back again to close Divastra');
+exitHint.className='dv-exit-hint';
+exitHint.setAttribute('role','status');
+exitHint.hidden=true;
+root.append(exitHint);
+let exitTimeout,exitPending=null,trailDepth=0,fromAnchor=false;
+function resetExit(){
+ clearTimeout(exitTimeout);exitHint.hidden=true;
+ if(currentVisit()?.exitBase&&state.view==='home'){
+  const data={...currentVisit(),exitBase:false,depth:1};
+  history.pushState({[trailKey]:data},'');
+  trailDepth=1;
+ }
+}
+function showExitHint(home){
+ const entry={...home,view:'home',from:null,exitBase:true,depth:0};
+ history.replaceState({[trailKey]:entry},'','./');
+ trailDepth=0;
+ root.querySelector('.dv-swipe-tip')?.remove();exitHint.hidden=false;
+ clearTimeout(exitTimeout);
+ exitTimeout=setTimeout(resetExit,2000);
+}
+
 function routeData(view){
  const data={view};
  if(view==='guides')data.guide=state.guide;
@@ -4071,7 +4094,9 @@ function rememberVisit(refresh=false){
  try{history.replaceState({[trailKey]:data},'')}catch{}
 }
 function startVisit(view,from,url){
- history.pushState({[trailKey]:{...routeData(view),from,offset:0}},'',url);
+ resetExit();
+ history.pushState({[trailKey]:{...routeData(view),from,offset:0,depth:trailDepth+1,anchor:view===state.view&&String(url).includes('#')}},'',url);
+ trailDepth++;fromAnchor=!!currentVisit()?.anchor;
 }
 function updateBack(view){
  const button=backControl(view),prev=currentVisit()?.from;
@@ -4083,11 +4108,27 @@ function updateBack(view){
 }
 function setupTrail(){
  if('scrollRestoration' in history)history.scrollRestoration='manual';
- history.replaceState({[trailKey]:{...routeData(state.view),offset:scrollY,title:document.title}},'');
+ trailDepth=currentVisit()?.depth||0;
+ const first={...routeData(state.view),offset:scrollY,title:document.title,depth:trailDepth,exitBase:state.view==='home'&&!trailDepth};
+ history.replaceState({[trailKey]:first},'');
+ resetExit();
+ window.addEventListener('pageshow',e=>{if(e.persisted)resetExit()});
+ window.addEventListener('pagehide',()=>{clearTimeout(exitTimeout);exitHint.hidden=true});
  rememberVisit(true);
  window.addEventListener('popstate',event=>{
   const visit=event.state?.[trailKey];
   if(!visit||!screens.has(visit.view))return;
+  if(exitPending){
+   if(visit.depth===0){const home=exitPending;exitPending=null;showExitHint(home);return}
+   exitPending=null;
+  }
+  if(state.view==='home'&&visit.depth<trailDepth&&!fromAnchor){
+   const home={offset:Math.max(0,scrollY-rootStart()),title:document.title};
+   if(visit.depth>0){exitPending=home;history.go(-visit.depth)}
+   else showExitHint(home);
+   return;
+  }
+  clearTimeout(exitTimeout);exitHint.hidden=true;trailDepth=visit.depth||0;fromAnchor=!!visit.anchor;
   traversing=true;
   try{
    for(const d of root.querySelectorAll('dialog[open]'))d.close();
